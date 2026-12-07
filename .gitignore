@@ -14,3 +14,4 @@ data/**/png/
 
 data_2/
 data/data/**/*.db
+data/
