@@ -396,6 +396,14 @@ def validate_config(data: dict[str, Any]) -> None:
         raise ValueError('weather.probabilities must be nonnegative and sum to 1')
     for category in probabilities:
         interval(f'weather.heat_ranges.{category}', positive=True)
+    rest_probabilities = data['learnability']['behaviour']['midday_rest_probabilities']
+    if set(rest_probabilities) != set(probabilities):
+        raise ValueError('midday_rest_probabilities must cover every weather category')
+    for category, choices in rest_probabilities.items():
+        if (set(choices) != {'Shade', 'Den', 'Plain'}
+                or any(v < 0 for v in choices.values())
+                or not math.isclose(sum(choices.values()), 1)):
+            raise ValueError(f'midday_rest_probabilities.{category} must sum to 1 over Shade, Den, Plain')
     interval('weather.ambient_c_range')
     if weather['ambient_c_range'][0] >= weather['ambient_c_range'][1]:
         raise ValueError('weather.ambient_c_range must increase')

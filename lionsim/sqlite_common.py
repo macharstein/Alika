@@ -60,7 +60,9 @@ def write_json(path, value):
 
 def read_plan(path):
     plan = json.loads(Path(path).read_text())
-    if plan['package_version'] != __version__ or plan['schema'] != SCHEMA_VERSION:
+    # Verification may read older datasets with the same storage/public schema.
+    # Generation separately requires the exact package version in guard_source.
+    if not isinstance(plan['package_version'], str) or plan['schema'] != SCHEMA_VERSION:
         raise ValueError('plan version/schema mismatch')
     if plan['image_size'] not in (500, 1000) or plan['chunk_size'] not in range(1,201):
         raise ValueError('invalid image size/chunk size')
@@ -71,7 +73,8 @@ def read_plan(path):
     for name in ('train','val','test'):
         part = plan['splits'][name]
         seed, days = part['seed'], part['days']
-        if type(seed) is not int or seed < 0 or seed in FORBIDDEN_SEEDS or seed in seeds:
+        if (type(seed) is not int or seed < 0
+                or seed in (FORBIDDEN_SEEDS | set(plan['forbidden_seeds'])) or seed in seeds):
             raise ValueError('forbidden or duplicate seed')
         if type(days) is not int or days < 1:
             raise ValueError('days must be positive integers')
@@ -95,7 +98,9 @@ def guard_source(plan, root=ROOT):
     """Pin the frozen tag and unchanged simulation, allowing new export tooling."""
     if git(root, 'status','--porcelain','--untracked-files=all'):
         raise ValueError('dirty git tree; commit changes or use a clean worktree')
-    if plan['frozen_tag'] != 'sim-v6.0.0-frozen':
+    if plan['package_version'] != __version__:
+        raise ValueError('plan package version does not match this simulator; use the frozen checkout')
+    if plan['frozen_tag'] != f"sim-v{plan['package_version']}-frozen":
         raise ValueError('unexpected frozen tag')
     pinned = plan['frozen_commit']
     if git(root, 'tag','--list',plan['frozen_tag']):

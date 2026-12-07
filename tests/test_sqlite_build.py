@@ -1,4 +1,6 @@
 import copy
+import hashlib
+from lionsim import __version__
 import json
 import sqlite3
 import subprocess
@@ -15,6 +17,8 @@ from lionsim.sqlite_common import (COLUMNS, assert_schema, db_path, digest,
 @pytest.fixture
 def plan(tmp_path):
     value = read_plan('data/check_plans/smoke.json')
+    value['package_version'] = __version__
+    value['config_hash'] = digest(load_config().to_dict())
     starts = ['2026-01-01','2026-01-03','2026-01-05']
     ends = ['2026-01-02','2026-01-04','2026-01-06']
     for (name,part),start,end in zip(value['splits'].items(),starts,ends):
@@ -138,8 +142,12 @@ def test_tag_source_and_hash_guards(tmp_path):
     run('init'); run('config','user.email','test@example.invalid'); run('config','user.name','Test')
     run('add','.'); run('commit','-m','frozen')
     p=read_plan('data/check_plans/smoke.json')
+    p['package_version']=__version__
+    p['config_hash']=digest(load_config().to_dict())
+    p['default_config_sha256']=hashlib.sha256((root/'default_config.json').read_bytes()).hexdigest()
     p['frozen_commit']=git(root,'rev-parse','HEAD')
-    run('tag','sim-v6.0.0-frozen')
+    p['frozen_tag']=f'sim-v{__version__}-frozen'
+    run('tag',p['frozen_tag'])
     assert guard_source(p,root)==load_config().to_dict()
     wrong=dict(p,config_hash='bad')
     with pytest.raises(ValueError,match='config hash'):
@@ -148,7 +156,7 @@ def test_tag_source_and_hash_guards(tmp_path):
     run('add','.'); run('commit','-m','changed')
     with pytest.raises(ValueError,match='source mismatch'):
         guard_source(p,root)
-    run('tag','-f','sim-v6.0.0-frozen')
+    run('tag','-f',p['frozen_tag'])
     with pytest.raises(ValueError,match='tag mismatch'):
         guard_source(p,root)
 

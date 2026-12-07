@@ -370,16 +370,16 @@
         "start": "10:00",
         "end": "16:00",
         "priors": {
-          "Den": -5.0,
-          "Shade": 3.0,
+          "Den": 0.0,
+          "Shade": 0.0,
           "Kopje": -5.0,
           "Waterhole": -5.0,
-          "Plain": -5.0,
+          "Plain": 0.0,
           "Hunting ground": -5.0,
           "Feeding spot": -5.0,
           "Road": -5.0
         },
-        "_comment": "Midday: strong preference for Shade."
+        "_comment": "Midday: weather-conditioned preferences among Shade, Den and Plain; no mandatory Shade destination."
       },
       {
         "start": "16:00",
@@ -840,6 +840,12 @@
       "heat_interrupt_threshold": 0.94,
       "heat_recovery_threshold": 0.7,
       "heat_reference": 1.0,
+      "midday_rest_probabilities": {
+        "hot": {"Shade": 0.8, "Den": 0.2, "Plain": 0.0},
+        "clear": {"Shade": 0.6, "Den": 0.25, "Plain": 0.15},
+        "overcast": {"Shade": 0.35, "Den": 0.25, "Plain": 0.4},
+        "rain": {"Shade": 0.1, "Den": 0.8, "Plain": 0.1}
+      },
       "shade_entry_heat_shift_minutes": 100.0,
       "shade_entry_jitter_sd_minutes": 12.0,
       "shade_departure_window": [
@@ -868,6 +874,7 @@
         "heat_interrupt_threshold": "Interrupt travel when temperature exceeds this threshold.",
         "heat_recovery_threshold": "Rearm heat interruption after temperature falls below this threshold.",
         "heat_reference": "Reference daily heat latent for timing and drinking effects.",
+        "midday_rest_probabilities": "Weather-conditioned choice of midday rest site, drawn once when the trip starts. These are synthetic assumptions, not occupancy quotas; safety, travel and waking can change report-time occupancy.",
         "shade_entry_heat_shift_minutes": "Minutes earlier shade departure per unit above reference heat.",
         "shade_entry_jitter_sd_minutes": "Gaussian noise on heat-driven shade departure time.",
         "shade_departure_window": "Allowed clock window for starting the committed shade journey.",
@@ -983,7 +990,7 @@
         "groom_lognormal_sigma": "Log-space standard deviation of grooming duration.",
         "rest_minutes_range": "Uniform daytime stationary resting duration at a destination.",
         "visit_minutes_range": "Uniform patrol/stalk destination dwell duration where applicable.",
-        "midday_sleep_start": "Earliest midday sleep at Shade.",
+        "midday_sleep_start": "Heat-adjusted midday rest schedule at Shade, Den or Plain.",
         "midday_wake_mean": "Normal scheduled end of midday sleep.",
         "midday_wake_sd_minutes": "Variation in scheduled midday wake time.",
         "midday_wake_clip": "Bounds on scheduled midday waking.",

@@ -59,7 +59,7 @@ def test_day_type_never_in_public_context_and_resume(tmp_path):
     assert all('day_type' not in report for report in payload['reports'])
     assert len(TOKENS)==17
     manifest=json.loads((directory/'run_manifest.json').read_text())
-    assert manifest['versions']['lionsim']=='6.0.0' and manifest['schema_version']=='lionsim-v6'
+    assert manifest['versions']['lionsim']=='6.1.0' and manifest['schema_version']=='lionsim-v6'
     manifest['schema_version']='lionsim-v5'
     (directory/'run_manifest.json').write_text(json.dumps(manifest))
     with pytest.raises(ValueError,match='current schema'): run(parser.parse_args(['--resume',str(directory)]))

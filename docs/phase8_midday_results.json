@@ -1,0 +1,839 @@
+{
+  "definition": "Report time14:00, exact current_zone field in targets.csv (true-position lookup used by the existing report code); not next_zone_target or last ENTER token. No report time/position rewriting.",
+  "implementation_commit": "a6653eb",
+  "baseline_seed": 6101,
+  "candidate_seeds": [
+    6101,
+    6102
+  ],
+  "target": "overall14:00 Shade fraction <=0.60; weather-conditioned rates reported separately",
+  "post_result_retuning": false,
+  "cases": [
+    {
+      "run": "outputs/phase8_before/run_20261206_230406",
+      "version": "6.0.0",
+      "days": 200,
+      "overall": {
+        "days": 200,
+        "shade_days": 200,
+        "shade_fraction": 1.0,
+        "zones": {
+          "Shade": 200
+        }
+      },
+      "matched_first200": {
+        "days": 200,
+        "shade_days": 200,
+        "shade_fraction": 1.0,
+        "zones": {
+          "Shade": 200
+        }
+      },
+      "by_weather": {
+        "rain": {
+          "days": 27,
+          "shade_days": 27,
+          "shade_fraction": 1.0,
+          "zones": {
+            "Shade": 27
+          }
+        },
+        "clear": {
+          "days": 84,
+          "shade_days": 84,
+          "shade_fraction": 1.0,
+          "zones": {
+            "Shade": 84
+          }
+        },
+        "overcast": {
+          "days": 50,
+          "shade_days": 50,
+          "shade_fraction": 1.0,
+          "zones": {
+            "Shade": 50
+          }
+        },
+        "hot": {
+          "days": 39,
+          "shade_days": 39,
+          "shade_fraction": 1.0,
+          "zones": {
+            "Shade": 39
+          }
+        }
+      },
+      "by_report_time": {
+        "08:00": {
+          "days": 200,
+          "shade_days": 0,
+          "shade_fraction": 0.0,
+          "zones": {
+            "transit": 72,
+            "Kopje": 83,
+            "Plain": 36,
+            "Den": 9
+          }
+        },
+        "11:00": {
+          "days": 200,
+          "shade_days": 124,
+          "shade_fraction": 0.62,
+          "zones": {
+            "transit": 49,
+            "Shade": 124,
+            "Plain": 21,
+            "Den": 4,
+            "Kopje": 2
+          }
+        },
+        "14:00": {
+          "days": 200,
+          "shade_days": 200,
+          "shade_fraction": 1.0,
+          "zones": {
+            "Shade": 200
+          }
+        },
+        "17:00": {
+          "days": 200,
+          "shade_days": 40,
+          "shade_fraction": 0.2,
+          "zones": {
+            "Plain": 2,
+            "Shade": 40,
+            "transit": 79,
+            "Waterhole": 69,
+            "Den": 4,
+            "Kopje": 6
+          }
+        },
+        "20:00": {
+          "days": 200,
+          "shade_days": 12,
+          "shade_fraction": 0.06,
+          "zones": {
+            "Plain": 28,
+            "Feeding spot": 5,
+            "Hunting ground": 65,
+            "Waterhole": 35,
+            "transit": 45,
+            "Shade": 12,
+            "Den": 4,
+            "Kopje": 4,
+            "Road": 2
+          }
+        },
+        "23:00": {
+          "days": 200,
+          "shade_days": 0,
+          "shade_fraction": 0.0,
+          "zones": {
+            "Plain": 71,
+            "Feeding spot": 73,
+            "transit": 37,
+            "Waterhole": 2,
+            "Road": 8,
+            "Kopje": 3,
+            "Den": 6
+          }
+        },
+        "02:00": {
+          "days": 200,
+          "shade_days": 0,
+          "shade_fraction": 0.0,
+          "zones": {
+            "Kopje": 45,
+            "Feeding spot": 73,
+            "Waterhole": 24,
+            "Den": 8,
+            "Plain": 28,
+            "transit": 19,
+            "Road": 3
+          }
+        }
+      },
+      "events_per_day": 18.535,
+      "zone_entries_per_day": 7.59,
+      "hours_per_behaviour": {
+        "sleeping": 8.86725,
+        "resting": 7.1525,
+        "walking": 6.123583333333333,
+        "hunting": 0.7401666666666666,
+        "grooming": 0.41175,
+        "eating": 0.5539166666666666,
+        "drinking": 0.15083333333333335,
+        "sleeping_resting": 16.01975
+      },
+      "validation": {
+        "days_checked": 200,
+        "days_failed": 0,
+        "failed_days": []
+      },
+      "check_counts": {
+        "PASS": 45,
+        "WARN": 6,
+        "FAIL": 0
+      },
+      "nonpassing_checks": [
+        {
+          "name": "zone_entry_share.Road",
+          "status": "WARN",
+          "observed": 0.01844532279314888,
+          "expected": [
+            0.02,
+            0.05
+          ],
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "road_tourist_correlation",
+          "status": "WARN",
+          "observed": -0.2792670088736067,
+          "expected": -0.35,
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "events_per_day",
+          "status": "WARN",
+          "observed": 18.535,
+          "expected": {
+            "minimum": 19
+          },
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "trip_boredom_straightness",
+          "observed": -0.3350820981380431,
+          "expected": {
+            "min": null,
+            "max": -0.35
+          },
+          "status": "WARN",
+          "message": "Phase-three trip target; paired counts in trip_movement."
+        },
+        {
+          "name": "trip_urgency_straightness",
+          "observed": 0.29681787275928273,
+          "expected": {
+            "min": 0.3,
+            "max": null
+          },
+          "status": "WARN",
+          "message": "Phase-three trip target; paired counts in trip_movement."
+        },
+        {
+          "name": "trip_detour_fraction",
+          "observed": 0.09411050394656952,
+          "expected": {
+            "min": 0.1,
+            "max": 0.3
+          },
+          "status": "WARN",
+          "message": "Phase-three trip target; paired counts in trip_movement."
+        }
+      ],
+      "targets_sha256": "22d9472bcabd8fb548dcfb02863248137fda001dc9b0817400f39cbdd33492bf"
+    },
+    {
+      "run": "outputs/phase8_after_6101/run_20261206_230832",
+      "version": "6.1.0",
+      "days": 500,
+      "overall": {
+        "days": 500,
+        "shade_days": 264,
+        "shade_fraction": 0.528,
+        "zones": {
+          "Den": 143,
+          "Shade": 264,
+          "Plain": 93
+        }
+      },
+      "matched_first200": {
+        "days": 200,
+        "shade_days": 98,
+        "shade_fraction": 0.49,
+        "zones": {
+          "Den": 65,
+          "Shade": 98,
+          "Plain": 37
+        }
+      },
+      "by_weather": {
+        "rain": {
+          "days": 67,
+          "shade_days": 8,
+          "shade_fraction": 0.11940298507462686,
+          "zones": {
+            "Den": 46,
+            "Plain": 13,
+            "Shade": 8
+          }
+        },
+        "clear": {
+          "days": 199,
+          "shade_days": 119,
+          "shade_fraction": 0.5979899497487438,
+          "zones": {
+            "Shade": 119,
+            "Den": 41,
+            "Plain": 39
+          }
+        },
+        "overcast": {
+          "days": 105,
+          "shade_days": 40,
+          "shade_fraction": 0.38095238095238093,
+          "zones": {
+            "Shade": 40,
+            "Plain": 41,
+            "Den": 24
+          }
+        },
+        "hot": {
+          "days": 129,
+          "shade_days": 97,
+          "shade_fraction": 0.751937984496124,
+          "zones": {
+            "Shade": 97,
+            "Den": 32
+          }
+        }
+      },
+      "by_report_time": {
+        "08:00": {
+          "days": 500,
+          "shade_days": 0,
+          "shade_fraction": 0.0,
+          "zones": {
+            "transit": 173,
+            "Kopje": 215,
+            "Plain": 87,
+            "Den": 25
+          }
+        },
+        "11:00": {
+          "days": 500,
+          "shade_days": 201,
+          "shade_fraction": 0.402,
+          "zones": {
+            "transit": 105,
+            "Shade": 201,
+            "Plain": 122,
+            "Den": 62,
+            "Kopje": 10
+          }
+        },
+        "14:00": {
+          "days": 500,
+          "shade_days": 264,
+          "shade_fraction": 0.528,
+          "zones": {
+            "Den": 143,
+            "Shade": 264,
+            "Plain": 93
+          }
+        },
+        "17:00": {
+          "days": 500,
+          "shade_days": 51,
+          "shade_fraction": 0.102,
+          "zones": {
+            "Plain": 37,
+            "Waterhole": 137,
+            "transit": 200,
+            "Den": 64,
+            "Shade": 51,
+            "Kopje": 11
+          }
+        },
+        "20:00": {
+          "days": 500,
+          "shade_days": 18,
+          "shade_fraction": 0.036,
+          "zones": {
+            "Plain": 67,
+            "Hunting ground": 173,
+            "Waterhole": 89,
+            "Den": 20,
+            "Shade": 18,
+            "transit": 104,
+            "Feeding spot": 19,
+            "Kopje": 7,
+            "Road": 3
+          }
+        },
+        "23:00": {
+          "days": 500,
+          "shade_days": 1,
+          "shade_fraction": 0.002,
+          "zones": {
+            "Plain": 189,
+            "Feeding spot": 170,
+            "transit": 81,
+            "Den": 24,
+            "Waterhole": 9,
+            "Road": 18,
+            "Kopje": 7,
+            "Shade": 1,
+            "Hunting ground": 1
+          }
+        },
+        "02:00": {
+          "days": 500,
+          "shade_days": 0,
+          "shade_fraction": 0.0,
+          "zones": {
+            "transit": 56,
+            "Feeding spot": 166,
+            "Waterhole": 72,
+            "Kopje": 115,
+            "Plain": 61,
+            "Road": 13,
+            "Den": 17
+          }
+        }
+      },
+      "events_per_day": 18.478,
+      "zone_entries_per_day": 7.63,
+      "hours_per_behaviour": {
+        "sleeping": 9.010633333333333,
+        "resting": 7.173666666666667,
+        "walking": 5.991933333333333,
+        "hunting": 0.7858666666666667,
+        "grooming": 0.4023333333333333,
+        "eating": 0.4954,
+        "drinking": 0.14016666666666666,
+        "sleeping_resting": 16.1843
+      },
+      "validation": {
+        "days_checked": 500,
+        "days_failed": 0,
+        "failed_days": []
+      },
+      "check_counts": {
+        "PASS": 40,
+        "WARN": 11,
+        "FAIL": 0
+      },
+      "nonpassing_checks": [
+        {
+          "name": "waterhole_day_fraction",
+          "status": "WARN",
+          "observed": 0.644,
+          "expected": [
+            0.65,
+            0.88
+          ],
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "zone_entry_share.Road",
+          "status": "WARN",
+          "observed": 0.015727391874180863,
+          "expected": [
+            0.02,
+            0.05
+          ],
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "road_tourist_correlation",
+          "status": "WARN",
+          "observed": -0.24396622815376148,
+          "expected": -0.35,
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "events_per_day",
+          "status": "WARN",
+          "observed": 18.478,
+          "expected": {
+            "minimum": 19
+          },
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "end_of_day_report_6",
+          "status": "WARN",
+          "observed": 0.382,
+          "expected": [
+            0.4,
+            0.6
+          ],
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "end_of_day_report_7",
+          "status": "WARN",
+          "observed": 0.578,
+          "expected": [
+            0.6,
+            0.8
+          ],
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "heat_vs_shade_entry_time",
+          "status": "WARN",
+          "observed": -0.032374544829297025,
+          "expected": -0.4,
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "trip_boredom_straightness",
+          "observed": -0.3450514868855393,
+          "expected": {
+            "min": null,
+            "max": -0.35
+          },
+          "status": "WARN",
+          "message": "Phase-three trip target; paired counts in trip_movement."
+        },
+        {
+          "name": "trip_urgency_straightness",
+          "observed": 0.2582823417582974,
+          "expected": {
+            "min": 0.3,
+            "max": null
+          },
+          "status": "WARN",
+          "message": "Phase-three trip target; paired counts in trip_movement."
+        },
+        {
+          "name": "trip_detour_fraction",
+          "observed": 0.09455088330430456,
+          "expected": {
+            "min": 0.1,
+            "max": 0.3
+          },
+          "status": "WARN",
+          "message": "Phase-three trip target; paired counts in trip_movement."
+        },
+        {
+          "name": "headline_l4_relative_improvement",
+          "status": "WARN",
+          "observed": 0.010894171340573224,
+          "expected": 0.02,
+          "message": "Fixed-bin L4 relative improvement over L3 on identical headline day folds."
+        }
+      ],
+      "targets_sha256": "2b873d45729153eaecf36969d7e1ff2e27f8b6f04a10506d238e4b87bbe4993a"
+    },
+    {
+      "run": "outputs/phase8_after_6102/run_20261206_230832",
+      "version": "6.1.0",
+      "days": 500,
+      "overall": {
+        "days": 500,
+        "shade_days": 253,
+        "shade_fraction": 0.506,
+        "zones": {
+          "Den": 133,
+          "Shade": 253,
+          "Plain": 114
+        }
+      },
+      "matched_first200": {
+        "days": 200,
+        "shade_days": 96,
+        "shade_fraction": 0.48,
+        "zones": {
+          "Den": 44,
+          "Shade": 96,
+          "Plain": 60
+        }
+      },
+      "by_weather": {
+        "overcast": {
+          "days": 104,
+          "shade_days": 34,
+          "shade_fraction": 0.3269230769230769,
+          "zones": {
+            "Den": 19,
+            "Shade": 34,
+            "Plain": 51
+          }
+        },
+        "hot": {
+          "days": 122,
+          "shade_days": 102,
+          "shade_fraction": 0.8360655737704918,
+          "zones": {
+            "Shade": 102,
+            "Plain": 3,
+            "Den": 17
+          }
+        },
+        "rain": {
+          "days": 69,
+          "shade_days": 9,
+          "shade_fraction": 0.13043478260869565,
+          "zones": {
+            "Den": 44,
+            "Plain": 16,
+            "Shade": 9
+          }
+        },
+        "clear": {
+          "days": 205,
+          "shade_days": 108,
+          "shade_fraction": 0.526829268292683,
+          "zones": {
+            "Den": 53,
+            "Shade": 108,
+            "Plain": 44
+          }
+        }
+      },
+      "by_report_time": {
+        "08:00": {
+          "days": 500,
+          "shade_days": 0,
+          "shade_fraction": 0.0,
+          "zones": {
+            "Kopje": 227,
+            "Plain": 97,
+            "transit": 143,
+            "Den": 33
+          }
+        },
+        "11:00": {
+          "days": 500,
+          "shade_days": 198,
+          "shade_fraction": 0.396,
+          "zones": {
+            "transit": 91,
+            "Shade": 198,
+            "Plain": 143,
+            "Den": 59,
+            "Kopje": 9
+          }
+        },
+        "14:00": {
+          "days": 500,
+          "shade_days": 253,
+          "shade_fraction": 0.506,
+          "zones": {
+            "Den": 133,
+            "Shade": 253,
+            "Plain": 114
+          }
+        },
+        "17:00": {
+          "days": 500,
+          "shade_days": 60,
+          "shade_fraction": 0.12,
+          "zones": {
+            "Den": 75,
+            "Shade": 60,
+            "transit": 202,
+            "Waterhole": 120,
+            "Kopje": 7,
+            "Plain": 36
+          }
+        },
+        "20:00": {
+          "days": 500,
+          "shade_days": 14,
+          "shade_fraction": 0.028,
+          "zones": {
+            "Hunting ground": 194,
+            "Plain": 57,
+            "transit": 109,
+            "Den": 32,
+            "Waterhole": 81,
+            "Shade": 14,
+            "Feeding spot": 10,
+            "Road": 2,
+            "Kopje": 1
+          }
+        },
+        "23:00": {
+          "days": 500,
+          "shade_days": 1,
+          "shade_fraction": 0.002,
+          "zones": {
+            "Plain": 213,
+            "transit": 73,
+            "Feeding spot": 153,
+            "Den": 33,
+            "Waterhole": 6,
+            "Road": 18,
+            "Kopje": 3,
+            "Shade": 1
+          }
+        },
+        "02:00": {
+          "days": 500,
+          "shade_days": 0,
+          "shade_fraction": 0.0,
+          "zones": {
+            "Kopje": 129,
+            "transit": 46,
+            "Feeding spot": 151,
+            "Den": 31,
+            "Waterhole": 73,
+            "Plain": 64,
+            "Road": 6
+          }
+        }
+      },
+      "events_per_day": 18.586,
+      "zone_entries_per_day": 7.456,
+      "hours_per_behaviour": {
+        "sleeping": 8.8449,
+        "resting": 7.446,
+        "walking": 5.849166666666667,
+        "hunting": 0.8692,
+        "grooming": 0.4017,
+        "eating": 0.45066666666666666,
+        "drinking": 0.13836666666666667,
+        "sleeping_resting": 16.2909
+      },
+      "validation": {
+        "days_checked": 500,
+        "days_failed": 0,
+        "failed_days": []
+      },
+      "check_counts": {
+        "PASS": 37,
+        "WARN": 13,
+        "FAIL": 1
+      },
+      "nonpassing_checks": [
+        {
+          "name": "waterhole_day_fraction",
+          "status": "WARN",
+          "observed": 0.638,
+          "expected": [
+            0.65,
+            0.88
+          ],
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "zone_entries_per_day",
+          "status": "WARN",
+          "observed": 7.456,
+          "expected": [
+            7.5,
+            11.0
+          ],
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "zone_entry_share.Road",
+          "status": "WARN",
+          "observed": 0.01636266094420601,
+          "expected": [
+            0.02,
+            0.05
+          ],
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "hunt_attempt_day_fraction",
+          "status": "WARN",
+          "observed": 0.704,
+          "expected": [
+            0.5,
+            0.7
+          ],
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "road_tourist_correlation",
+          "status": "WARN",
+          "observed": -0.2550526946049673,
+          "expected": -0.35,
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "events_per_day",
+          "status": "WARN",
+          "observed": 18.586,
+          "expected": {
+            "minimum": 19
+          },
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "end_of_day_report_6",
+          "status": "WARN",
+          "observed": 0.356,
+          "expected": [
+            0.4,
+            0.6
+          ],
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "end_of_day_report_7",
+          "status": "WARN",
+          "observed": 0.594,
+          "expected": [
+            0.6,
+            0.8
+          ],
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "heat_vs_shade_entry_time",
+          "status": "WARN",
+          "observed": -0.14229722069545028,
+          "expected": -0.4,
+          "message": "Outside the configured reference range."
+        },
+        {
+          "name": "trip_boredom_straightness",
+          "observed": -0.31206382126367493,
+          "expected": {
+            "min": null,
+            "max": -0.35
+          },
+          "status": "WARN",
+          "message": "Phase-three trip target; paired counts in trip_movement."
+        },
+        {
+          "name": "trip_urgency_straightness",
+          "observed": 0.28828217995400146,
+          "expected": {
+            "min": 0.3,
+            "max": null
+          },
+          "status": "WARN",
+          "message": "Phase-three trip target; paired counts in trip_movement."
+        },
+        {
+          "name": "trip_detour_fraction",
+          "observed": 0.09478435305917753,
+          "expected": {
+            "min": 0.1,
+            "max": 0.3
+          },
+          "status": "WARN",
+          "message": "Phase-three trip target; paired counts in trip_movement."
+        },
+        {
+          "name": "guardrail_zone_entries",
+          "observed": 7.456,
+          "expected": {
+            "min": 7.5,
+            "max": null
+          },
+          "status": "FAIL",
+          "message": "Hard phase-three guardrail."
+        },
+        {
+          "name": "headline_l4_relative_improvement",
+          "status": "WARN",
+          "observed": 0.004052243086933814,
+          "expected": 0.02,
+          "message": "Fixed-bin L4 relative improvement over L3 on identical headline day folds."
+        }
+      ],
+      "targets_sha256": "33f5eea093a3f9227fc2723febc9d2c4fd49d7fc54f7c906eb810098658d98fc"
+    }
+  ]
+}

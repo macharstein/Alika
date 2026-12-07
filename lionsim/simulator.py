@@ -153,7 +153,8 @@ class _DaySimulation:
         self.chase_count = 0
         self.first_chase_due: int | None = None
         self.evening_staged = False
-        self.shade_trip_started = False
+        self.midday_trip_started = False
+        self.midday_rest_goal: str | None = None
         self.night_nap_count = 0
         self.night_patrol_remaining: int | None = None
         self.night_visited: set[str] = set()
@@ -360,22 +361,28 @@ class _DaySimulation:
             self.evening_staged = True
             self._commit_goal("Plain", "evening_staging")
             return
-        if not self.shade_trip_started and not self.midday_slept and self.shade_departure <= self.minute < self.midday_wake:
-            self.shade_trip_started = True
-            self._commit_goal("Shade", "midday_heat_schedule")
+        if not self.midday_trip_started and not self.midday_slept and self.shade_departure <= self.minute < self.midday_wake:
+            self.midday_trip_started = True
+            choices = self.behaviour['midday_rest_probabilities'][self.weather]
+            self.midday_rest_goal = str(self.rng.choice(list(choices), p=list(choices.values())))
+            self._commit_goal(self.midday_rest_goal, "midday_rest_schedule")
             return
         # Feeding and the committed evening hunt are complete action sequences;
         # physiological interrupts are applied to other daytime patrol journeys.
         if self.mode != "walking" or self._is_night() or self.goal in ("Shade", "Hunting ground"):
             return
-        if self.goal != "Waterhole" and self.bars[2] > self.behaviour["heat_interrupt_threshold"] and not self.heat_latched:
+        if self.goal not in self.bar_config['cooling_zones'] and self.bars[2] > self.behaviour["heat_interrupt_threshold"] and not self.heat_latched:
             self.heat_latched = True
             self._commit_goal("Shade", "temperature")
+            if self.midday_trip_started and not self.midday_slept:
+                self.midday_rest_goal = "Shade"
         elif self.bars[1] < self.behaviour["fatigue_interrupt_threshold"] and not self.fatigue_latched:
             self.fatigue_latched = True
             resting_zone = min(("Den", "Shade", "Plain"), key=lambda name: self.zones.distance_to(name, *self.position))
             self.rest_after_arrival = True
             self._commit_goal(resting_zone, "fatigue")
+            if self.midday_trip_started and not self.midday_slept:
+                self.midday_rest_goal = resting_zone
 
     def offset(self, clock_time: str) -> int:
         return (_clock_minutes(clock_time) - self.start_clock) % 1440
@@ -744,6 +751,9 @@ class _DaySimulation:
         scores: list[float] = []
         for name in candidates:
             value = float(priors[name]) * self.randomness["period_prior_scale"]
+            if period['start'] == self.behaviours['midday_sleep_start'] and name in ('Shade', 'Den', 'Plain'):
+                probability = self.behaviour['midday_rest_probabilities'][self.weather][name]
+                value += math.log(max(probability, np.finfo(float).tiny))
             if name == "Waterhole":
                 value += self.water_goal_bonus
             if name == "Hunting ground":
@@ -788,6 +798,15 @@ class _DaySimulation:
     def arrive(self) -> None:
         self._finish_trip("arrived" if self.trip is not None and self.trip["goal"] == self.goal else "interrupted")
         self.arriving = False
+        # A scheduled nap takes precedence over scouting/patrol dwell at its site.
+        # Keep the historical Shade response for a physiological refuge trip too.
+        if (not self.midday_slept and self.shade_departure <= self.minute < self.midday_wake
+                and self.goal in ('Shade', self.midday_rest_goal)):
+            self.midday_slept = True
+            self.rest_after_arrival = False
+            self.mode = "midday_sleep"
+            self.emit("FELL_ASLEEP")
+            return
         rival_arrival = self.rival_patrol_goal == self.goal and self.rival_patrol_remaining > 0 and not self._is_night()
         if rival_arrival:
             self.rival_patrol_remaining -= 1
@@ -826,10 +845,6 @@ class _DaySimulation:
             self.emit("FELL_ASLEEP")
         elif self._is_night() and self.goal in ("Den", "Plain"):
             self.mode, self.until = "night_walk", self.minute + self.duration("night_walk_minutes_range")
-        elif self.goal == "Shade" and not self.midday_slept and self.shade_departure <= self.minute < self.midday_wake:
-            self.midday_slept = True
-            self.mode = "midday_sleep"
-            self.emit("FELL_ASLEEP")
         elif self.goal == "Waterhole":
             shape = self.behaviours["drink_gamma_shape"]
             heat_scale = max(0.0, 1 + self.behaviour["drink_heat_multiplier"] * (self.latents["heat"] - self.behaviour["heat_reference"]))

@@ -44,4 +44,18 @@ def test_measured_links_have_expected_directions_in_fixed_seed_batch():
     assert correlations['prey_density_vs_kopje_dwell']['value'] > .2
     assert correlations['prey_density_vs_first_chase_time']['value'] < -.15
     assert correlations['start_hunger_vs_wake_time']['value'] < -.15
+
+
+def test_heat_advances_shade_entry_when_rest_destination_is_controlled():
+    # Optional rest sites change which days ever enter Shade. Isolate the timing
+    # mechanism instead of requiring the old unconditional population correlation.
+    config = load_config(overrides=[
+        f'learnability.behaviour.midday_rest_probabilities.{weather}.{zone}={int(zone == "Shade")}'
+        for weather in ('hot', 'clear', 'overcast', 'rain')
+        for zone in ('Shade', 'Den', 'Plain')])
+    records = []
+    for index in range(1, 41):
+        day = simulate_day(config, day_index=index, seed=42)
+        records.append(summarize_for_stats(day, build_reports(day, config), config))
+    correlations = build_stats_report(records, config)['correlations']
     assert correlations['heat_vs_shade_entry_time']['value'] < -.2
