@@ -1,4 +1,4 @@
-"""Score frozen forecast models, summarize their metrics, and render the validation chart."""
+"""Score frozen forecast models and data baselines, then render the validation charts."""
 
 import argparse
 from contextlib import closing
@@ -8,7 +8,7 @@ import json
 import pandas as pd
 
 from lionsim.sqlite_common import read_only, write_json
-from tools.forecast_data import DATA_ROOT, ROOT, open_split, verify_release
+from tools.forecast_data import DATA_ROOT, ROOT, ZONES, open_split, verify_release
 
 
 DOCS = ROOT / 'docs/models'
@@ -121,6 +121,39 @@ def summarize(rows):
             'accuracy': float(rows['correct'].mean()), 'log_loss': float(rows['loss'].mean())}
 
 
+def build_data_baselines():
+    """Measure the label distribution and score two rules using past information."""
+    starts = [start for start, _ in INTERVALS]
+
+    def zone_counts(rows):
+        return pd.crosstab(rows['checkpoint'], rows['target_zone']).reindex(
+            index=starts, columns=ZONES, fill_value=0,
+        )
+
+    def accuracy(correct):
+        return {'forecasts': len(correct), 'correct': int(correct.sum()),
+                'accuracy': float(correct.mean())}
+
+    training = expected_rows(verify_release(DATA_ROOT, 'train'))
+    zone_by_interval = zone_counts(training).idxmax(axis=1)
+    baselines = {'time_only': {'predicted_zones': zone_by_interval.to_dict()}, 'persistence': {}}
+    for split in ('val', 'test'):
+        rows = expected_rows(verify_release(DATA_ROOT, split))
+        predictions = {
+            'time_only': rows['checkpoint'].map(zone_by_interval),
+            'persistence': rows['current_zone'],
+        }
+        for name, predicted_zone in predictions.items():
+            correct = predicted_zone.eq(rows['target_zone'])
+            baselines[name][split] = {
+                'overall': accuracy(correct),
+                'intervals': {start: accuracy(correct[rows['checkpoint'] == start]) for start in starts},
+            }
+        if split == 'val':
+            validation_zone_counts = zone_counts(rows).to_dict(orient='index')
+    return {'baselines': baselines, 'validation_zone_counts': validation_zone_counts}
+
+
 def build_metrics():
     models = {}
     for name, (label, checkpoint) in CHECKPOINTS.items():
@@ -136,17 +169,21 @@ def build_metrics():
             }
         models[name] = entry
     DOCS.mkdir(parents=True, exist_ok=True)
-    write_json(DOCS / 'forecast_metrics.json', {'dataset': 'data_2 v6.1', 'models': models})
+    write_json(DOCS / 'forecast_metrics.json', {
+        'dataset': 'data_2 v6.1', 'models': models, **build_data_baselines(),
+    })
 
 
 def render():
     import matplotlib
     matplotlib.use('Agg')
+    import matplotlib.patheffects as effects
     import matplotlib.pyplot as plt
     from matplotlib.ticker import MultipleLocator, PercentFormatter
     import numpy as np
 
-    models = json.loads((DOCS / 'forecast_metrics.json').read_text())['models']
+    metrics = json.loads((DOCS / 'forecast_metrics.json').read_text())
+    models = metrics['models']
     styles = {
         'guram_original': '#cc8640',
         'simplecnn': '#775aa5',
@@ -158,11 +195,24 @@ def render():
                          'ytick.color': '#475975', 'text.color': '#1c2a3d'})
     fig, ax = plt.subplots(figsize=(14, 5.25), layout='constrained')
     x = np.arange(len(INTERVALS))
+    handles = []
     offsets = .22 * (np.arange(len(styles)) - (len(styles) - 1) / 2)
     for offset, (name, color) in zip(offsets, styles.items()):
         values = [models[name]['val']['intervals'][start]['accuracy'] * 100 for start, _ in INTERVALS]
         bars = ax.bar(x + offset, values, .20, color=color, label=models[name]['label'], zorder=3)
-        ax.bar_label(bars, fmt='%.1f%%', padding=3, fontsize=8)
+        handles.append(bars)
+        ax.bar_label(bars, fmt='%.1f%%', padding=3, fontsize=8, zorder=5,
+                     path_effects=[effects.withStroke(linewidth=2.2, foreground='white')])
+    for name, label, color, linestyle, marker in (
+        ('time_only', 'Time-only majority', '#263547', '--', 'o'),
+        ('persistence', 'Persistence', '#ab3656', '-.', 'D'),
+    ):
+        intervals = metrics['baselines'][name]['val']['intervals']
+        values = [intervals[start]['accuracy'] * 100 for start, _ in INTERVALS]
+        line, = ax.plot(x, values, label=label, color=color, linestyle=linestyle, marker=marker,
+                        markersize=4, linewidth=1.6, drawstyle='steps-mid', zorder=3.5,
+                        path_effects=[effects.withStroke(linewidth=3, foreground='white')])
+        handles.append(line)
     ax.set_xticks(x, [f'{start} → {end}' for start, end in INTERVALS])
     ax.set_xlabel('Forecast interval', labelpad=10)
     ax.set_ylabel('Top-1 validation accuracy')
@@ -173,9 +223,31 @@ def render():
     ax.tick_params(axis='both', length=0, pad=6)
     ax.spines[['left', 'top', 'right']].set_visible(False)
     ax.spines['bottom'].set_color('#c6d1de')
-    ax.legend(loc='upper left', bbox_to_anchor=(0, 1.08), ncol=len(styles), frameon=False, borderaxespad=0)
+    ax.legend(handles=handles, loc='upper left', bbox_to_anchor=(0, 1.08), ncol=len(handles),
+              fontsize=10, frameon=False, borderaxespad=0)
     fig.suptitle('Validation accuracy by forecast interval', x=.025, ha='left', fontsize=18, fontweight='bold')
     fig.savefig(DOCS / 'forecast_accuracy_comparison.png', dpi=180, facecolor='white')
+    plt.close(fig)
+
+    counts = pd.DataFrame.from_dict(metrics['validation_zone_counts'], orient='index')
+    counts = counts.reindex(index=[start for start, _ in INTERVALS], columns=ZONES)
+    shares = counts.div(counts.sum(axis=1), axis=0).to_numpy().T
+    fig, ax = plt.subplots(figsize=(9, 5.25), layout='constrained')
+    color_max = np.ceil(shares.max() * 10) / 10
+    heatmap = ax.imshow(shares, cmap='Blues', vmin=0, vmax=color_max, aspect='auto')
+    for (row, column), share in np.ndenumerate(shares):
+        color = 'white' if share >= .36 else '#263547'
+        ax.text(column, row, f'{share:.1%}' if share else '–', ha='center', va='center', color=color)
+    ax.set_xticks(np.arange(len(INTERVALS)), [end for _, end in INTERVALS])
+    ax.set_yticks(np.arange(len(ZONES)), ZONES)
+    ax.set_xlabel('Target report time', labelpad=10)
+    ax.tick_params(axis='both', length=0, pad=6)
+    ax.spines[:].set_visible(False)
+    scale = fig.colorbar(heatmap, ax=ax, shrink=.94, format=PercentFormatter(1, decimals=0))
+    scale.set_label('Share of validation targets')
+    scale.outline.set_visible(False)
+    fig.suptitle('Confirmed zone distribution by target report', x=.025, ha='left', fontsize=18, fontweight='bold')
+    fig.savefig(DOCS / 'forecast_zone_distribution.png', dpi=180, facecolor='white')
     plt.close(fig)
 
 
@@ -185,13 +257,20 @@ def main():
                         help='Score the named checkpoint on validation and test')
     parser.add_argument('--device', choices=('auto', 'cpu', 'mps', 'cuda'), default='cpu')
     parser.add_argument('--collect', action='store_true', help='Refresh the report data from scored predictions')
+    parser.add_argument('--refresh-baselines', action='store_true',
+                        help='Refresh the two data baselines and the target distribution from SQLite')
     args = parser.parse_args()
     for model_name in args.evaluate or []:
         for split in ('val', 'test'):
             evaluate(model_name, split, args.device)
     if args.collect:
         build_metrics()
-    if args.collect or not args.evaluate:
+    elif args.refresh_baselines:
+        path = DOCS / 'forecast_metrics.json'
+        metrics = json.loads(path.read_text())
+        metrics.update(build_data_baselines())
+        write_json(path, metrics)
+    if args.collect or args.refresh_baselines or not args.evaluate:
         render()
 
 

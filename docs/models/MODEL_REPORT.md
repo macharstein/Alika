@@ -128,6 +128,51 @@ flowchart TD
     Change --> Output
 ```
 
+### Image-only trajectory autoencoder
+
+The image-only encoder builds its graph from a single current PNG. It uses the white stroke, visible endpoint marker candidates, and the static map. A separate tracker sees earlier cumulative PNGs from the same day to generate training targets for visit order and the direction of the final stroke. Those targets have separate masks so an ambiguous crossing can still contribute zone overlap and roughness supervision. [Image geometry and targets](../../Trajectory_Autoencoder/geometry.py)
+
+The 96-value graph embedding decodes an ordered curve and zone labels along the curve. A local fit at the teacher's endpoint supplies a unit heading vector. Two smoothing scales on the dense image stroke give a lateral roughness measure in pixels, with short segments and junction neighborhoods masked. The encoder reports zone overlap, ordered visits, endpoint heading, and both a roughness summary and a profile along the inferred route when order is available. The roughness outputs describe geometry visible in the rendered photos. [Model and scoring code](../../Trajectory_Autoencoder/helpers.py)
+
+The experiment compares the multi-task encoder with a coordinate-only encoder using the same single-image graph inputs and day splits. A linear classifier reads each frozen embedding to predict the next confirmed zone. The exported logs supply the target for that classifier. The autoencoder's training inputs and geometry labels come from the images and static map.
+
+The pilot used 240 training days and 80 days each for validation and test, sampled by day from the original splits. Both encoders trained for 12 epochs, with checkpoints selected on validation loss. Each test prediction came from a single current PNG.
+
+| Frozen image embedding | Validation accuracy | Test accuracy | Test log loss |
+| --- | ---: | ---: | ---: |
+| Coordinate reconstruction only | 36.25% | 36.25% | 1.6675 |
+| Coordinate reconstruction with geometry targets | 43.04% | 40.18% | 1.5285 |
+
+The multi-task embedding got 22 more forecasts right on the same 560 test reports. This pilot measures the combined effect of the geometry targets. [Pilot metrics](../../outputs/trajectory_autoencoder/image_only/metrics.json)
+
+| Multi-task geometry metric | Held-out result |
+| --- | ---: |
+| Zone overlap F1 | 0.930 |
+| Exact visit order on reports with a supported label and an emitted estimate | 0 of 4 |
+| Mean heading error on reports with a supported label and an emitted estimate | 60.5° across 102 reports |
+| Mean absolute roughness error for the image-level summaries | 0.090 px |
+| Mean absolute roughness error along labeled route segments | 0.302 px |
+
+The order and heading cutoffs were selected on validation by how well their scores identified reports with teacher labels. On test, the teacher supplied 16 complete order labels and 133 heading labels. The encoder emitted 20 orders and 396 headings, so many estimates had no image-derived reference for scoring. The coordinate-only encoder also reconstructed labeled curves more accurately (74.7 px RMSE versus 91.1 px). These results support the overlap features and the combined embedding for forecasting on this pilot. They leave visit order and heading as weak estimates.
+
+```sh
+python -m pip install -r Guram_improved/requirements.txt
+python -m Trajectory_Autoencoder.helpers --device cpu --workers 4 --threads 3 \
+  --train-days 240 --eval-days 80 --epochs 12 --output outputs/trajectory_autoencoder/image_only
+```
+
+Omit the day limits for the full release. The command saves both encoders, their linear probes, and the evaluation metrics to its output directory.
+
+For feature extraction, pass the bytes of a single report PNG to the saved multi-task encoder.
+
+```python
+from pathlib import Path
+from Trajectory_Autoencoder.helpers import describe_image, load_autoencoder
+
+model = load_autoencoder("outputs/trajectory_autoencoder/image_only/multitask.pt")
+features = describe_image(model, Path("report.png").read_bytes())
+```
+
 ### CatBoost and two-stage GRU ensemble
 
 The ensemble loads the frozen CatBoost and two-stage GRU checkpoints and matches their eight-zone forecasts by simulated day and timestamp. The 26 head inputs include both eight-zone log-probability vectors, the one-hot current zone, and each model's change log-odds. The current zone comes from the public logs through the issue time. [Ensemble notebook](../../GRU_CatBoost_Ensemble/Ensemble_Model.ipynb) · [Data alignment and heads](../../GRU_CatBoost_Ensemble/helpers.py)
@@ -202,9 +247,22 @@ On the same test forecasts, the tabular GRU got **59 fewer zones right** than Ca
 
 ## Accuracy by forecast interval
 
-Each validation interval contains 1,095 forecasts. The chart compares Dual LSTM, CNN–MLP, CatBoost, and the two-stage GRU. The tables also show the tabular GRU and both Dual LSTM checkpoints.
+Each interval contains 1,095 validation forecasts. The heatmap shows the empirical probability of each confirmed zone **at the target report**. For example, the 20:00 column shows the outcomes of the 17:00 → 20:00 forecasts. Each column sums to 100% before rounding. A dash means the zone had zero targets in that interval.
 
-![Grouped validation accuracy bars for Dual LSTM, CNN–MLP, two-stage GRU, and CatBoost across seven forecast intervals](forecast_accuracy_comparison.png)
+| Model accuracy with baseline lines | Confirmed-zone distribution |
+| --- | --- |
+| [![Validation accuracy by forecast interval with time-only majority and persistence lines](forecast_accuracy_comparison.png)](forecast_accuracy_comparison.png) | [![Probability of each confirmed zone at the seven target reports on validation](forecast_zone_distribution.png)](forecast_zone_distribution.png) |
+
+The **time-only majority** baseline predicts the most common target zone for that interval on the **training** split. The **persistence** baseline predicts the last confirmed zone at the issue report. Both lines use the same validation forecasts as the model bars. [Saved baseline scores and validation zone counts](forecast_metrics.json)
+
+| Baseline | Validation accuracy | Test accuracy |
+| --- | ---: | ---: |
+| Time-only majority | 39.90% | 41.06% |
+| Persistence | 42.96% | 43.09% |
+
+At 17:00 → 20:00, CatBoost led the time-only baseline by just 0.73 percentage points on validation (49.04% vs. 48.31%). On test, the time-only baseline led CatBoost in that interval (48.63% vs. 48.08%).
+
+The model tables also show the tabular GRU and both Dual LSTM checkpoints.
 
 | Forecast interval | Dual LSTM, original chart | Dual LSTM, current | CNN–MLP | CatBoost | Tabular GRU | Two-stage GRU |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -278,15 +336,17 @@ In an earlier validation benchmark, a masked Transformer scored 65.81% accuracy 
 
 The later matched head experiment used the same pretrained graph encoder and GPS inputs for both heads. Moving from the flat head to the two-stage head improved validation change accuracy from 55.92% to 58.44% and reduced log loss from 0.8456 to 0.8119. Waterhole recall fell from 41.00% to 35.99%. [GRU architecture and experiment details](GURAM_IMPROVED_RESULTS.md)
 
-## Reproduce the chart and scores
+## Reproduce the charts and scores
 
-The original script, `outputs/guram_improved/render_selected_comparison.py`, read the Dual LSTM validation scores from `data_2/reconstruction.json` and the selected GRU scores from `outputs/guram_improved/waterhole_gps/head_comparison/two_stage_validation_by_checkpoint.csv`. The maintained script uses the same interval order and adds the CNN–MLP and CatBoost series. With the root requirements installed, it renders the chart from the saved scores. [Machine-readable scores and checkpoint hashes](forecast_metrics.json)
+The original script, `outputs/guram_improved/render_selected_comparison.py`, read the Dual LSTM validation scores from `data_2/reconstruction.json` and the selected GRU scores from `outputs/guram_improved/waterhole_gps/head_comparison/two_stage_validation_by_checkpoint.csv`. The maintained script renders both charts from saved metrics. [Machine-readable scores and checkpoint hashes](forecast_metrics.json)
 
 ```sh
 python -m tools.compare_forecasts
 ```
 
-To recompute all scores, use the model dependencies and the original `data_2` validation and test databases with their `.meta.json` sidecars. Restore the earlier Guram checkpoint into the local evaluation directory, then run:
+To recompute the distribution and baseline scores from the `data_2` train, validation, and test databases, run `python -m tools.compare_forecasts --refresh-baselines`.
+
+To recompute the model scores as well, use the model dependencies and the original `data_2` databases with their `.meta.json` sidecars. Restore the earlier Guram checkpoint into the local evaluation directory and run the following commands.
 
 ```sh
 python -m pip install -r Guram_baseline/requirements.txt -r SimpleCNN/requirements.txt \

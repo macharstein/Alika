@@ -799,5 +799,268 @@
         }
       }
     }
+  },
+  "baselines": {
+    "time_only": {
+      "predicted_zones": {
+        "08:00": "Shade",
+        "11:00": "Shade",
+        "14:00": "Shade",
+        "17:00": "Hunting ground",
+        "20:00": "Plain",
+        "23:00": "Feeding spot",
+        "02:00": "Feeding spot"
+      },
+      "val": {
+        "overall": {
+          "forecasts": 7665,
+          "correct": 3058,
+          "accuracy": 0.3989562948467058
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 1095,
+            "correct": 427,
+            "accuracy": 0.38995433789954337
+          },
+          "11:00": {
+            "forecasts": 1095,
+            "correct": 583,
+            "accuracy": 0.5324200913242009
+          },
+          "14:00": {
+            "forecasts": 1095,
+            "correct": 414,
+            "accuracy": 0.3780821917808219
+          },
+          "17:00": {
+            "forecasts": 1095,
+            "correct": 529,
+            "accuracy": 0.4831050228310502
+          },
+          "20:00": {
+            "forecasts": 1095,
+            "correct": 419,
+            "accuracy": 0.382648401826484
+          },
+          "23:00": {
+            "forecasts": 1095,
+            "correct": 344,
+            "accuracy": 0.3141552511415525
+          },
+          "02:00": {
+            "forecasts": 1095,
+            "correct": 342,
+            "accuracy": 0.31232876712328766
+          }
+        }
+      },
+      "test": {
+        "overall": {
+          "forecasts": 5110,
+          "correct": 2098,
+          "accuracy": 0.41056751467710373
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 730,
+            "correct": 301,
+            "accuracy": 0.4123287671232877
+          },
+          "11:00": {
+            "forecasts": 730,
+            "correct": 404,
+            "accuracy": 0.5534246575342465
+          },
+          "14:00": {
+            "forecasts": 730,
+            "correct": 294,
+            "accuracy": 0.40273972602739727
+          },
+          "17:00": {
+            "forecasts": 730,
+            "correct": 355,
+            "accuracy": 0.4863013698630137
+          },
+          "20:00": {
+            "forecasts": 730,
+            "correct": 301,
+            "accuracy": 0.4123287671232877
+          },
+          "23:00": {
+            "forecasts": 730,
+            "correct": 222,
+            "accuracy": 0.3041095890410959
+          },
+          "02:00": {
+            "forecasts": 730,
+            "correct": 221,
+            "accuracy": 0.30273972602739724
+          }
+        }
+      }
+    },
+    "persistence": {
+      "val": {
+        "overall": {
+          "forecasts": 7665,
+          "correct": 3293,
+          "accuracy": 0.42961513372472276
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 1095,
+            "correct": 200,
+            "accuracy": 0.182648401826484
+          },
+          "11:00": {
+            "forecasts": 1095,
+            "correct": 728,
+            "accuracy": 0.6648401826484018
+          },
+          "14:00": {
+            "forecasts": 1095,
+            "correct": 715,
+            "accuracy": 0.6529680365296804
+          },
+          "17:00": {
+            "forecasts": 1095,
+            "correct": 244,
+            "accuracy": 0.2228310502283105
+          },
+          "20:00": {
+            "forecasts": 1095,
+            "correct": 349,
+            "accuracy": 0.3187214611872146
+          },
+          "23:00": {
+            "forecasts": 1095,
+            "correct": 430,
+            "accuracy": 0.3926940639269406
+          },
+          "02:00": {
+            "forecasts": 1095,
+            "correct": 627,
+            "accuracy": 0.5726027397260274
+          }
+        }
+      },
+      "test": {
+        "overall": {
+          "forecasts": 5110,
+          "correct": 2202,
+          "accuracy": 0.4309197651663405
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 730,
+            "correct": 130,
+            "accuracy": 0.1780821917808219
+          },
+          "11:00": {
+            "forecasts": 730,
+            "correct": 510,
+            "accuracy": 0.6986301369863014
+          },
+          "14:00": {
+            "forecasts": 730,
+            "correct": 472,
+            "accuracy": 0.6465753424657534
+          },
+          "17:00": {
+            "forecasts": 730,
+            "correct": 138,
+            "accuracy": 0.18904109589041096
+          },
+          "20:00": {
+            "forecasts": 730,
+            "correct": 245,
+            "accuracy": 0.3356164383561644
+          },
+          "23:00": {
+            "forecasts": 730,
+            "correct": 281,
+            "accuracy": 0.38493150684931504
+          },
+          "02:00": {
+            "forecasts": 730,
+            "correct": 426,
+            "accuracy": 0.5835616438356165
+          }
+        }
+      }
+    }
+  },
+  "validation_zone_counts": {
+    "08:00": {
+      "Den": 142,
+      "Feeding spot": 0,
+      "Hunting ground": 0,
+      "Kopje": 80,
+      "Plain": 446,
+      "Road": 0,
+      "Shade": 427,
+      "Waterhole": 0
+    },
+    "11:00": {
+      "Den": 307,
+      "Feeding spot": 0,
+      "Hunting ground": 0,
+      "Kopje": 0,
+      "Plain": 205,
+      "Road": 0,
+      "Shade": 583,
+      "Waterhole": 0
+    },
+    "14:00": {
+      "Den": 236,
+      "Feeding spot": 0,
+      "Hunting ground": 0,
+      "Kopje": 25,
+      "Plain": 133,
+      "Road": 0,
+      "Shade": 414,
+      "Waterhole": 287
+    },
+    "17:00": {
+      "Den": 57,
+      "Feeding spot": 25,
+      "Hunting ground": 529,
+      "Kopje": 11,
+      "Plain": 193,
+      "Road": 6,
+      "Shade": 81,
+      "Waterhole": 193
+    },
+    "20:00": {
+      "Den": 61,
+      "Feeding spot": 356,
+      "Hunting ground": 40,
+      "Kopje": 21,
+      "Plain": 419,
+      "Road": 42,
+      "Shade": 27,
+      "Waterhole": 129
+    },
+    "23:00": {
+      "Den": 72,
+      "Feeding spot": 344,
+      "Hunting ground": 0,
+      "Kopje": 319,
+      "Plain": 161,
+      "Road": 52,
+      "Shade": 1,
+      "Waterhole": 146
+    },
+    "02:00": {
+      "Den": 157,
+      "Feeding spot": 342,
+      "Hunting ground": 0,
+      "Kopje": 227,
+      "Plain": 234,
+      "Road": 11,
+      "Shade": 1,
+      "Waterhole": 123
+    }
   }
 }
