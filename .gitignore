@@ -20,3 +20,4 @@ Guram_improved/checkpoints/*_training.pt
 Shallow_baseline/checkpoints/catboost_trained.cbm
 CatBoost_GRU/checkpoints/tabular_gru_trained.pt
 GRU_CatBoost_Ensemble/checkpoints/ensemble_trained.pt
+CNNonly/checkpoints/*.pt

@@ -161,6 +161,21 @@ flowchart TD
 
 The chart uses the original Dual LSTM checkpoint. The tables include both that checkpoint and the current one. The two current checkpoint files, `baseline.pt` and `baseline_saved.pt`, contain identical weights.
 
+### Interpreting accuracy against simple baselines
+
+Accuracy around 60% suggests useful predictive skill relative to simple strategies. The exploratory [zone percentages](../../Guram_baseline/zone_percentages.csv) provide context: averaging the seven forecast target checkpoints from 11:00 through 05:00 gives the following reference values. The 08:00 checkpoint is excluded because it is an input time, not a forecast target.
+
+| Strategy | Reference accuracy | Basis |
+| --- | ---: | --- |
+| Uniform random choice among eight zones | 12.50% expected | Eight model classes |
+| Always predict Plain, the most frequent zone overall | 23.10% | Seven target checkpoints in the CSV |
+| Predict the most frequent zone separately for each target checkpoint | 39.74% | Seven target checkpoints in the CSV |
+| Predict the current confirmed zone at the next checkpoint | 43.09% | 2,202 stays out of 5,110 current test forecasts |
+
+The CSV values describe the original `data/train` distribution, whereas this report evaluates `data_2`. The CSV also labels checkpoints with no prior zone entry as `Unknown`; model evaluation defaults those cases to Den. Combining `Unknown` with Den leaves the two majority-strategy values above unchanged. These distribution summaries are descriptive references, not measured held-out baseline scores for `data_2`. A matched comparison would select the overall and per-checkpoint majority zones on `data_2/train` and score those fixed choices on the same test forecasts as the models.
+
+On the current test set, 60% accuracy would exceed the current-zone strategy by 16.91 percentage points. It also exceeds the CSV's time-of-day reference by about 20.26 percentage points, although that comparison spans different datasets. This supports describing accuracy around 60% as promising relative to simple baselines; whether it is sufficient for practical use depends on the application and the consequences of incorrect predictions.
+
 ### Forecasts where the zone changes or stays the same
 
 The two slices compare the confirmed zones at the issue and target reports. Accuracy in either slice still requires predicting the correct destination. There were 4,372 changes and 3,293 stays on validation, and 2,908 changes and 2,202 stays on test.
