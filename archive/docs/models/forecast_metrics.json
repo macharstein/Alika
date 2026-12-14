@@ -1,0 +1,1066 @@
+{
+  "dataset": "data_2 v6.1",
+  "models": {
+    "guram": {
+      "label": "Dual LSTM (current checkpoint)",
+      "checkpoint": "Guram_baseline/checkpoints/baseline.pt",
+      "sha256": "b464880dc84b911dc014dffbb53d280685979ae090bd9bbdb2b161cbec7cb558",
+      "val": {
+        "overall": {
+          "forecasts": 7665,
+          "correct": 4695,
+          "accuracy": 0.6125244618395304,
+          "log_loss": 0.9784133496175371
+        },
+        "changes": {
+          "forecasts": 4372,
+          "correct": 2165,
+          "accuracy": 0.49519670631290025,
+          "log_loss": 1.2781322294526773
+        },
+        "stays": {
+          "forecasts": 3293,
+          "correct": 2530,
+          "accuracy": 0.7682963862739144,
+          "log_loss": 0.5804871599305547
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 1095,
+            "correct": 688,
+            "accuracy": 0.628310502283105,
+            "log_loss": 0.9582759883543944
+          },
+          "11:00": {
+            "forecasts": 1095,
+            "correct": 955,
+            "accuracy": 0.8721461187214612,
+            "log_loss": 0.34130507204192584
+          },
+          "14:00": {
+            "forecasts": 1095,
+            "correct": 704,
+            "accuracy": 0.6429223744292237,
+            "log_loss": 0.825654892214323
+          },
+          "17:00": {
+            "forecasts": 1095,
+            "correct": 402,
+            "accuracy": 0.36712328767123287,
+            "log_loss": 1.528783297492829
+          },
+          "20:00": {
+            "forecasts": 1095,
+            "correct": 622,
+            "accuracy": 0.5680365296803653,
+            "log_loss": 1.1756997937880715
+          },
+          "23:00": {
+            "forecasts": 1095,
+            "correct": 697,
+            "accuracy": 0.6365296803652968,
+            "log_loss": 1.01368656083548
+          },
+          "02:00": {
+            "forecasts": 1095,
+            "correct": 627,
+            "accuracy": 0.5726027397260274,
+            "log_loss": 1.0054878425957354
+          }
+        }
+      },
+      "test": {
+        "overall": {
+          "forecasts": 5110,
+          "correct": 3120,
+          "accuracy": 0.6105675146771037,
+          "log_loss": 0.9983501023631633
+        },
+        "changes": {
+          "forecasts": 2908,
+          "correct": 1413,
+          "accuracy": 0.4859009628610729,
+          "log_loss": 1.3116766931151818
+        },
+        "stays": {
+          "forecasts": 2202,
+          "correct": 1707,
+          "accuracy": 0.7752043596730245,
+          "log_loss": 0.5845654856933773
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 730,
+            "correct": 436,
+            "accuracy": 0.5972602739726027,
+            "log_loss": 1.0389395862690185
+          },
+          "11:00": {
+            "forecasts": 730,
+            "correct": 657,
+            "accuracy": 0.9,
+            "log_loss": 0.2839659005223314
+          },
+          "14:00": {
+            "forecasts": 730,
+            "correct": 456,
+            "accuracy": 0.6246575342465753,
+            "log_loss": 0.855785208070421
+          },
+          "17:00": {
+            "forecasts": 730,
+            "correct": 281,
+            "accuracy": 0.38493150684931504,
+            "log_loss": 1.5364455761668616
+          },
+          "20:00": {
+            "forecasts": 730,
+            "correct": 433,
+            "accuracy": 0.5931506849315068,
+            "log_loss": 1.19689086446855
+          },
+          "23:00": {
+            "forecasts": 730,
+            "correct": 442,
+            "accuracy": 0.6054794520547945,
+            "log_loss": 1.079803677318525
+          },
+          "02:00": {
+            "forecasts": 730,
+            "correct": 415,
+            "accuracy": 0.5684931506849316,
+            "log_loss": 0.9966199037264357
+          }
+        }
+      }
+    },
+    "simplecnn": {
+      "label": "CNN\u2013MLP",
+      "checkpoint": "SimpleCNN/checkpoints/cnn.pt",
+      "sha256": "0c198ad8a3e0195003e00c0f060b19ea15d14952216ff691ddcf410b027775a3",
+      "val": {
+        "overall": {
+          "forecasts": 7665,
+          "correct": 4902,
+          "accuracy": 0.6395303326810177,
+          "log_loss": 0.9574281144012807
+        },
+        "changes": {
+          "forecasts": 4372,
+          "correct": 2358,
+          "accuracy": 0.5393412625800549,
+          "log_loss": 1.2189299988622713
+        },
+        "stays": {
+          "forecasts": 3293,
+          "correct": 2544,
+          "accuracy": 0.772547828727604,
+          "log_loss": 0.61024128207105
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 1095,
+            "correct": 700,
+            "accuracy": 0.639269406392694,
+            "log_loss": 0.9382992433766796
+          },
+          "11:00": {
+            "forecasts": 1095,
+            "correct": 954,
+            "accuracy": 0.8712328767123287,
+            "log_loss": 0.3509524597633273
+          },
+          "14:00": {
+            "forecasts": 1095,
+            "correct": 730,
+            "accuracy": 0.6666666666666666,
+            "log_loss": 0.7953385695051742
+          },
+          "17:00": {
+            "forecasts": 1095,
+            "correct": 508,
+            "accuracy": 0.4639269406392694,
+            "log_loss": 1.3531000483117692
+          },
+          "20:00": {
+            "forecasts": 1095,
+            "correct": 671,
+            "accuracy": 0.6127853881278539,
+            "log_loss": 1.1053218383626953
+          },
+          "23:00": {
+            "forecasts": 1095,
+            "correct": 723,
+            "accuracy": 0.6602739726027397,
+            "log_loss": 0.9311916091787767
+          },
+          "02:00": {
+            "forecasts": 1095,
+            "correct": 616,
+            "accuracy": 0.5625570776255707,
+            "log_loss": 1.2277930323105437
+          }
+        }
+      },
+      "test": {
+        "overall": {
+          "forecasts": 5110,
+          "correct": 3282,
+          "accuracy": 0.6422700587084149,
+          "log_loss": 0.961682949095845
+        },
+        "changes": {
+          "forecasts": 2908,
+          "correct": 1560,
+          "accuracy": 0.5364511691884457,
+          "log_loss": 1.2359532850865451
+        },
+        "stays": {
+          "forecasts": 2202,
+          "correct": 1722,
+          "accuracy": 0.782016348773842,
+          "log_loss": 0.5994767106485448
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 730,
+            "correct": 451,
+            "accuracy": 0.6178082191780822,
+            "log_loss": 1.0092609901950784
+          },
+          "11:00": {
+            "forecasts": 730,
+            "correct": 659,
+            "accuracy": 0.9027397260273973,
+            "log_loss": 0.29835923236181994
+          },
+          "14:00": {
+            "forecasts": 730,
+            "correct": 468,
+            "accuracy": 0.6410958904109589,
+            "log_loss": 0.7989490683796522
+          },
+          "17:00": {
+            "forecasts": 730,
+            "correct": 352,
+            "accuracy": 0.4821917808219178,
+            "log_loss": 1.3676729459468633
+          },
+          "20:00": {
+            "forecasts": 730,
+            "correct": 453,
+            "accuracy": 0.6205479452054794,
+            "log_loss": 1.0541878349076845
+          },
+          "23:00": {
+            "forecasts": 730,
+            "correct": 486,
+            "accuracy": 0.6657534246575343,
+            "log_loss": 0.923367301953139
+          },
+          "02:00": {
+            "forecasts": 730,
+            "correct": 413,
+            "accuracy": 0.5657534246575342,
+            "log_loss": 1.2799832699266784
+          }
+        }
+      }
+    },
+    "catboost": {
+      "label": "CatBoost",
+      "checkpoint": "Shallow_baseline/checkpoints/catboost.cbm",
+      "sha256": "c68fd159cab7cf13845f5b4bbcf8b480dc622096351cb03ebc020aea6d4c23dc",
+      "val": {
+        "overall": {
+          "forecasts": 7665,
+          "correct": 5145,
+          "accuracy": 0.6712328767123288,
+          "log_loss": 0.7953466591713944
+        },
+        "changes": {
+          "forecasts": 4372,
+          "correct": 2471,
+          "accuracy": 0.5651875571820677,
+          "log_loss": 1.0344678287516185
+        },
+        "stays": {
+          "forecasts": 3293,
+          "correct": 2674,
+          "accuracy": 0.8120255086547221,
+          "log_loss": 0.4778739129203343
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 1095,
+            "correct": 703,
+            "accuracy": 0.6420091324200913,
+            "log_loss": 0.9227836389843448
+          },
+          "11:00": {
+            "forecasts": 1095,
+            "correct": 1007,
+            "accuracy": 0.919634703196347,
+            "log_loss": 0.26767850257645015
+          },
+          "14:00": {
+            "forecasts": 1095,
+            "correct": 732,
+            "accuracy": 0.6684931506849315,
+            "log_loss": 0.7637639612917048
+          },
+          "17:00": {
+            "forecasts": 1095,
+            "correct": 537,
+            "accuracy": 0.4904109589041096,
+            "log_loss": 1.2421095387011973
+          },
+          "20:00": {
+            "forecasts": 1095,
+            "correct": 684,
+            "accuracy": 0.6246575342465753,
+            "log_loss": 0.8516962036342253
+          },
+          "23:00": {
+            "forecasts": 1095,
+            "correct": 767,
+            "accuracy": 0.7004566210045662,
+            "log_loss": 0.7441337916486189
+          },
+          "02:00": {
+            "forecasts": 1095,
+            "correct": 715,
+            "accuracy": 0.6529680365296804,
+            "log_loss": 0.7752609773632193
+          }
+        }
+      },
+      "test": {
+        "overall": {
+          "forecasts": 5110,
+          "correct": 3393,
+          "accuracy": 0.6639921722113503,
+          "log_loss": 0.8139902567798953
+        },
+        "changes": {
+          "forecasts": 2908,
+          "correct": 1565,
+          "accuracy": 0.5381705639614855,
+          "log_loss": 1.0682282470704725
+        },
+        "stays": {
+          "forecasts": 2202,
+          "correct": 1828,
+          "accuracy": 0.8301544050862852,
+          "log_loss": 0.47823908704102247
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 730,
+            "correct": 441,
+            "accuracy": 0.6041095890410959,
+            "log_loss": 0.9867183820986496
+          },
+          "11:00": {
+            "forecasts": 730,
+            "correct": 682,
+            "accuracy": 0.9342465753424658,
+            "log_loss": 0.23028748666000515
+          },
+          "14:00": {
+            "forecasts": 730,
+            "correct": 479,
+            "accuracy": 0.6561643835616439,
+            "log_loss": 0.780600237386136
+          },
+          "17:00": {
+            "forecasts": 730,
+            "correct": 351,
+            "accuracy": 0.4808219178082192,
+            "log_loss": 1.2815044628661336
+          },
+          "20:00": {
+            "forecasts": 730,
+            "correct": 451,
+            "accuracy": 0.6178082191780822,
+            "log_loss": 0.8714503856392471
+          },
+          "23:00": {
+            "forecasts": 730,
+            "correct": 494,
+            "accuracy": 0.6767123287671233,
+            "log_loss": 0.7806436057412717
+          },
+          "02:00": {
+            "forecasts": 730,
+            "correct": 495,
+            "accuracy": 0.678082191780822,
+            "log_loss": 0.7667272370678244
+          }
+        }
+      }
+    },
+    "gru": {
+      "label": "Improved two-stage GRU",
+      "checkpoint": "Guram_improved/checkpoints/gru.pt",
+      "sha256": "df55c878247f57e9335b2cf3de71c8cf626e19f62827ecf906001ed5d2084e18",
+      "val": {
+        "overall": {
+          "forecasts": 7665,
+          "correct": 5121,
+          "accuracy": 0.6681017612524461,
+          "log_loss": 0.8119393223386081
+        },
+        "changes": {
+          "forecasts": 4372,
+          "correct": 2555,
+          "accuracy": 0.5844007319304666,
+          "log_loss": 1.0130427521265777
+        },
+        "stays": {
+          "forecasts": 3293,
+          "correct": 2566,
+          "accuracy": 0.7792286668691163,
+          "log_loss": 0.5449413888332928
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 1095,
+            "correct": 694,
+            "accuracy": 0.6337899543378995,
+            "log_loss": 0.943134760764772
+          },
+          "11:00": {
+            "forecasts": 1095,
+            "correct": 1006,
+            "accuracy": 0.9187214611872146,
+            "log_loss": 0.24132063798670184
+          },
+          "14:00": {
+            "forecasts": 1095,
+            "correct": 727,
+            "accuracy": 0.6639269406392694,
+            "log_loss": 0.7675940167788229
+          },
+          "17:00": {
+            "forecasts": 1095,
+            "correct": 536,
+            "accuracy": 0.4894977168949772,
+            "log_loss": 1.2918651815146616
+          },
+          "20:00": {
+            "forecasts": 1095,
+            "correct": 681,
+            "accuracy": 0.6219178082191781,
+            "log_loss": 0.8929803661993582
+          },
+          "23:00": {
+            "forecasts": 1095,
+            "correct": 766,
+            "accuracy": 0.6995433789954338,
+            "log_loss": 0.7459720169274311
+          },
+          "02:00": {
+            "forecasts": 1095,
+            "correct": 711,
+            "accuracy": 0.6493150684931507,
+            "log_loss": 0.8007082761985093
+          }
+        }
+      },
+      "test": {
+        "overall": {
+          "forecasts": 5110,
+          "correct": 3341,
+          "accuracy": 0.6538160469667319,
+          "log_loss": 0.8206993364075148
+        },
+        "changes": {
+          "forecasts": 2908,
+          "correct": 1625,
+          "accuracy": 0.5588033012379643,
+          "log_loss": 1.036581967702389
+        },
+        "stays": {
+          "forecasts": 2202,
+          "correct": 1716,
+          "accuracy": 0.779291553133515,
+          "log_loss": 0.5356009295930304
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 730,
+            "correct": 434,
+            "accuracy": 0.5945205479452055,
+            "log_loss": 0.9967114292187234
+          },
+          "11:00": {
+            "forecasts": 730,
+            "correct": 675,
+            "accuracy": 0.9246575342465754,
+            "log_loss": 0.20473658663048472
+          },
+          "14:00": {
+            "forecasts": 730,
+            "correct": 479,
+            "accuracy": 0.6561643835616439,
+            "log_loss": 0.7778993894384332
+          },
+          "17:00": {
+            "forecasts": 730,
+            "correct": 360,
+            "accuracy": 0.4931506849315068,
+            "log_loss": 1.286976351680821
+          },
+          "20:00": {
+            "forecasts": 730,
+            "correct": 428,
+            "accuracy": 0.5863013698630137,
+            "log_loss": 0.9149665255558818
+          },
+          "23:00": {
+            "forecasts": 730,
+            "correct": 502,
+            "accuracy": 0.6876712328767123,
+            "log_loss": 0.7737034111608247
+          },
+          "02:00": {
+            "forecasts": 730,
+            "correct": 463,
+            "accuracy": 0.6342465753424658,
+            "log_loss": 0.7899016611674348
+          }
+        }
+      }
+    },
+    "tabular_gru": {
+      "label": "Tabular GRU",
+      "checkpoint": "CatBoost_GRU/checkpoints/tabular_gru.pt",
+      "sha256": "c16d875003aa6d390836e25f9e35f35f7a7d719f382ec2dbaec6ff4905a1ab0b",
+      "val": {
+        "overall": {
+          "forecasts": 7665,
+          "correct": 5113,
+          "accuracy": 0.667058056099152,
+          "log_loss": 0.7812578789392903
+        },
+        "changes": {
+          "forecasts": 4372,
+          "correct": 2511,
+          "accuracy": 0.5743366880146387,
+          "log_loss": 1.0070901238188974
+        },
+        "stays": {
+          "forecasts": 3293,
+          "correct": 2602,
+          "accuracy": 0.7901609474643182,
+          "log_loss": 0.48142836949087153
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 1095,
+            "correct": 699,
+            "accuracy": 0.6383561643835617,
+            "log_loss": 0.9202995357123287
+          },
+          "11:00": {
+            "forecasts": 1095,
+            "correct": 1014,
+            "accuracy": 0.9260273972602739,
+            "log_loss": 0.22129983390474886
+          },
+          "14:00": {
+            "forecasts": 1095,
+            "correct": 723,
+            "accuracy": 0.6602739726027397,
+            "log_loss": 0.7395601921406393
+          },
+          "17:00": {
+            "forecasts": 1095,
+            "correct": 531,
+            "accuracy": 0.4849315068493151,
+            "log_loss": 1.2275810029132421
+          },
+          "20:00": {
+            "forecasts": 1095,
+            "correct": 656,
+            "accuracy": 0.5990867579908675,
+            "log_loss": 0.8354745134813698
+          },
+          "23:00": {
+            "forecasts": 1095,
+            "correct": 774,
+            "accuracy": 0.7068493150684931,
+            "log_loss": 0.7444917755009315
+          },
+          "02:00": {
+            "forecasts": 1095,
+            "correct": 716,
+            "accuracy": 0.6538812785388128,
+            "log_loss": 0.7800982989217716
+          }
+        }
+      },
+      "test": {
+        "overall": {
+          "forecasts": 5110,
+          "correct": 3334,
+          "accuracy": 0.6524461839530332,
+          "log_loss": 0.8016413041335166
+        },
+        "changes": {
+          "forecasts": 2908,
+          "correct": 1570,
+          "accuracy": 0.5398899587345255,
+          "log_loss": 1.0451361204159664
+        },
+        "stays": {
+          "forecasts": 2202,
+          "correct": 1764,
+          "accuracy": 0.8010899182561307,
+          "log_loss": 0.4800777592882107
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 730,
+            "correct": 418,
+            "accuracy": 0.5726027397260274,
+            "log_loss": 0.9911559404657533
+          },
+          "11:00": {
+            "forecasts": 730,
+            "correct": 684,
+            "accuracy": 0.936986301369863,
+            "log_loss": 0.18403495784369864
+          },
+          "14:00": {
+            "forecasts": 730,
+            "correct": 465,
+            "accuracy": 0.636986301369863,
+            "log_loss": 0.7449816412013698
+          },
+          "17:00": {
+            "forecasts": 730,
+            "correct": 343,
+            "accuracy": 0.46986301369863015,
+            "log_loss": 1.2830074910684934
+          },
+          "20:00": {
+            "forecasts": 730,
+            "correct": 445,
+            "accuracy": 0.6095890410958904,
+            "log_loss": 0.8506926908799589
+          },
+          "23:00": {
+            "forecasts": 730,
+            "correct": 507,
+            "accuracy": 0.6945205479452055,
+            "log_loss": 0.7701971891801097
+          },
+          "02:00": {
+            "forecasts": 730,
+            "correct": 472,
+            "accuracy": 0.6465753424657534,
+            "log_loss": 0.7874192182952329
+          }
+        }
+      }
+    },
+    "guram_original": {
+      "label": "Dual LSTM",
+      "checkpoint": "outputs/model_comparison/guram_original.pt",
+      "sha256": "6945cf9cfd00930dbf743bc1a6cad5e0373abf4912c7bc6387582064a48988f4",
+      "val": {
+        "overall": {
+          "forecasts": 7665,
+          "correct": 4777,
+          "accuracy": 0.6232224396607958,
+          "log_loss": 0.9614536341960215
+        },
+        "changes": {
+          "forecasts": 4372,
+          "correct": 2250,
+          "accuracy": 0.5146386093321135,
+          "log_loss": 1.2416457956513585
+        },
+        "stays": {
+          "forecasts": 3293,
+          "correct": 2527,
+          "accuracy": 0.7673853628909809,
+          "log_loss": 0.5894523800561084
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 1095,
+            "correct": 700,
+            "accuracy": 0.639269406392694,
+            "log_loss": 0.9538485931785411
+          },
+          "11:00": {
+            "forecasts": 1095,
+            "correct": 959,
+            "accuracy": 0.8757990867579909,
+            "log_loss": 0.3332144721654365
+          },
+          "14:00": {
+            "forecasts": 1095,
+            "correct": 715,
+            "accuracy": 0.6529680365296804,
+            "log_loss": 0.7799900287115887
+          },
+          "17:00": {
+            "forecasts": 1095,
+            "correct": 460,
+            "accuracy": 0.4200913242009132,
+            "log_loss": 1.4722632172776888
+          },
+          "20:00": {
+            "forecasts": 1095,
+            "correct": 641,
+            "accuracy": 0.5853881278538813,
+            "log_loss": 1.1602835336471227
+          },
+          "23:00": {
+            "forecasts": 1095,
+            "correct": 672,
+            "accuracy": 0.6136986301369863,
+            "log_loss": 1.0104109194675697
+          },
+          "02:00": {
+            "forecasts": 1095,
+            "correct": 630,
+            "accuracy": 0.5753424657534246,
+            "log_loss": 1.0201646749242024
+          }
+        }
+      },
+      "test": {
+        "overall": {
+          "forecasts": 5110,
+          "correct": 3155,
+          "accuracy": 0.6174168297455969,
+          "log_loss": 0.9830456849145612
+        },
+        "changes": {
+          "forecasts": 2908,
+          "correct": 1450,
+          "accuracy": 0.4986244841815681,
+          "log_loss": 1.2748538252153603
+        },
+        "stays": {
+          "forecasts": 2202,
+          "correct": 1705,
+          "accuracy": 0.7742960944595823,
+          "log_loss": 0.597678713073179
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 730,
+            "correct": 451,
+            "accuracy": 0.6178082191780822,
+            "log_loss": 1.0307065535132607
+          },
+          "11:00": {
+            "forecasts": 730,
+            "correct": 661,
+            "accuracy": 0.9054794520547945,
+            "log_loss": 0.2820859294778417
+          },
+          "14:00": {
+            "forecasts": 730,
+            "correct": 462,
+            "accuracy": 0.6328767123287671,
+            "log_loss": 0.8136259365724783
+          },
+          "17:00": {
+            "forecasts": 730,
+            "correct": 309,
+            "accuracy": 0.4232876712328767,
+            "log_loss": 1.496539354666251
+          },
+          "20:00": {
+            "forecasts": 730,
+            "correct": 422,
+            "accuracy": 0.5780821917808219,
+            "log_loss": 1.2044331168625797
+          },
+          "23:00": {
+            "forecasts": 730,
+            "correct": 425,
+            "accuracy": 0.5821917808219178,
+            "log_loss": 1.0717709996953118
+          },
+          "02:00": {
+            "forecasts": 730,
+            "correct": 425,
+            "accuracy": 0.5821917808219178,
+            "log_loss": 0.9821579036142047
+          }
+        }
+      }
+    }
+  },
+  "baselines": {
+    "time_only": {
+      "predicted_zones": {
+        "08:00": "Shade",
+        "11:00": "Shade",
+        "14:00": "Shade",
+        "17:00": "Hunting ground",
+        "20:00": "Plain",
+        "23:00": "Feeding spot",
+        "02:00": "Feeding spot"
+      },
+      "val": {
+        "overall": {
+          "forecasts": 7665,
+          "correct": 3058,
+          "accuracy": 0.3989562948467058
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 1095,
+            "correct": 427,
+            "accuracy": 0.38995433789954337
+          },
+          "11:00": {
+            "forecasts": 1095,
+            "correct": 583,
+            "accuracy": 0.5324200913242009
+          },
+          "14:00": {
+            "forecasts": 1095,
+            "correct": 414,
+            "accuracy": 0.3780821917808219
+          },
+          "17:00": {
+            "forecasts": 1095,
+            "correct": 529,
+            "accuracy": 0.4831050228310502
+          },
+          "20:00": {
+            "forecasts": 1095,
+            "correct": 419,
+            "accuracy": 0.382648401826484
+          },
+          "23:00": {
+            "forecasts": 1095,
+            "correct": 344,
+            "accuracy": 0.3141552511415525
+          },
+          "02:00": {
+            "forecasts": 1095,
+            "correct": 342,
+            "accuracy": 0.31232876712328766
+          }
+        }
+      },
+      "test": {
+        "overall": {
+          "forecasts": 5110,
+          "correct": 2098,
+          "accuracy": 0.41056751467710373
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 730,
+            "correct": 301,
+            "accuracy": 0.4123287671232877
+          },
+          "11:00": {
+            "forecasts": 730,
+            "correct": 404,
+            "accuracy": 0.5534246575342465
+          },
+          "14:00": {
+            "forecasts": 730,
+            "correct": 294,
+            "accuracy": 0.40273972602739727
+          },
+          "17:00": {
+            "forecasts": 730,
+            "correct": 355,
+            "accuracy": 0.4863013698630137
+          },
+          "20:00": {
+            "forecasts": 730,
+            "correct": 301,
+            "accuracy": 0.4123287671232877
+          },
+          "23:00": {
+            "forecasts": 730,
+            "correct": 222,
+            "accuracy": 0.3041095890410959
+          },
+          "02:00": {
+            "forecasts": 730,
+            "correct": 221,
+            "accuracy": 0.30273972602739724
+          }
+        }
+      }
+    },
+    "persistence": {
+      "val": {
+        "overall": {
+          "forecasts": 7665,
+          "correct": 3293,
+          "accuracy": 0.42961513372472276
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 1095,
+            "correct": 200,
+            "accuracy": 0.182648401826484
+          },
+          "11:00": {
+            "forecasts": 1095,
+            "correct": 728,
+            "accuracy": 0.6648401826484018
+          },
+          "14:00": {
+            "forecasts": 1095,
+            "correct": 715,
+            "accuracy": 0.6529680365296804
+          },
+          "17:00": {
+            "forecasts": 1095,
+            "correct": 244,
+            "accuracy": 0.2228310502283105
+          },
+          "20:00": {
+            "forecasts": 1095,
+            "correct": 349,
+            "accuracy": 0.3187214611872146
+          },
+          "23:00": {
+            "forecasts": 1095,
+            "correct": 430,
+            "accuracy": 0.3926940639269406
+          },
+          "02:00": {
+            "forecasts": 1095,
+            "correct": 627,
+            "accuracy": 0.5726027397260274
+          }
+        }
+      },
+      "test": {
+        "overall": {
+          "forecasts": 5110,
+          "correct": 2202,
+          "accuracy": 0.4309197651663405
+        },
+        "intervals": {
+          "08:00": {
+            "forecasts": 730,
+            "correct": 130,
+            "accuracy": 0.1780821917808219
+          },
+          "11:00": {
+            "forecasts": 730,
+            "correct": 510,
+            "accuracy": 0.6986301369863014
+          },
+          "14:00": {
+            "forecasts": 730,
+            "correct": 472,
+            "accuracy": 0.6465753424657534
+          },
+          "17:00": {
+            "forecasts": 730,
+            "correct": 138,
+            "accuracy": 0.18904109589041096
+          },
+          "20:00": {
+            "forecasts": 730,
+            "correct": 245,
+            "accuracy": 0.3356164383561644
+          },
+          "23:00": {
+            "forecasts": 730,
+            "correct": 281,
+            "accuracy": 0.38493150684931504
+          },
+          "02:00": {
+            "forecasts": 730,
+            "correct": 426,
+            "accuracy": 0.5835616438356165
+          }
+        }
+      }
+    }
+  },
+  "validation_zone_counts": {
+    "08:00": {
+      "Den": 142,
+      "Feeding spot": 0,
+      "Hunting ground": 0,
+      "Kopje": 80,
+      "Plain": 446,
+      "Road": 0,
+      "Shade": 427,
+      "Waterhole": 0
+    },
+    "11:00": {
+      "Den": 307,
+      "Feeding spot": 0,
+      "Hunting ground": 0,
+      "Kopje": 0,
+      "Plain": 205,
+      "Road": 0,
+      "Shade": 583,
+      "Waterhole": 0
+    },
+    "14:00": {
+      "Den": 236,
+      "Feeding spot": 0,
+      "Hunting ground": 0,
+      "Kopje": 25,
+      "Plain": 133,
+      "Road": 0,
+      "Shade": 414,
+      "Waterhole": 287
+    },
+    "17:00": {
+      "Den": 57,
+      "Feeding spot": 25,
+      "Hunting ground": 529,
+      "Kopje": 11,
+      "Plain": 193,
+      "Road": 6,
+      "Shade": 81,
+      "Waterhole": 193
+    },
+    "20:00": {
+      "Den": 61,
+      "Feeding spot": 356,
+      "Hunting ground": 40,
+      "Kopje": 21,
+      "Plain": 419,
+      "Road": 42,
+      "Shade": 27,
+      "Waterhole": 129
+    },
+    "23:00": {
+      "Den": 72,
+      "Feeding spot": 344,
+      "Hunting ground": 0,
+      "Kopje": 319,
+      "Plain": 161,
+      "Road": 52,
+      "Shade": 1,
+      "Waterhole": 146
+    },
+    "02:00": {
+      "Den": 157,
+      "Feeding spot": 342,
+      "Hunting ground": 0,
+      "Kopje": 227,
+      "Plain": 234,
+      "Road": 11,
+      "Shade": 1,
+      "Waterhole": 123
+    }
+  }
+}

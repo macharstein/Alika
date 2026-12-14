@@ -1,0 +1,2 @@
+-r ../SimpleCNN/requirements.txt
+jupyterlab>=4

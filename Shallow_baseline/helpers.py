@@ -6,14 +6,13 @@ from catboost import CatBoostClassifier
 import numpy as np
 import pandas as pd
 
-from lionsim.io_utils import atomic_output
 from tools.forecast_data import (
-    ROOT, TEST_PATH, TRAIN_PATH, VAL_PATH, ZONES, get_day, get_day_ids,
+    ROOT, TEST_PATH, TRAIN_PATH, VAL_PATH, ZONES, atomic_output, get_day, get_day_ids,
     get_target_zone, is_zone_entry, ordered_logs, summarize_results,
 )
 
 
-CHECKPOINT_PATH = ROOT / 'Shallow_baseline/checkpoints/catboost.cbm'
+CHECKPOINT_PATH = ROOT / 'Shallow_baseline/checkpoints/catboost_raw.cbm'
 LOG_EVENTS = ('WOKE_UP', 'GROOM', 'FELL_ASLEEP', 'DRINK', 'CHASE_START',
               'CATCH', 'FAIL', 'EAT_START', 'EAT_END')
 WINDOW_MINUTES = (60, 180, 1440)
@@ -27,7 +26,6 @@ FEATURE_COLUMNS = [
 for lag in RECENT_ENTRIES:
     FEATURE_COLUMNS.extend((f'entry_zone_{lag}', f'entry_age_{lag}'))
 FEATURE_COLUMNS.extend(f'{event}_{window}' for window in WINDOW_MINUTES for event in LOG_EVENTS)
-FEATURE_COLUMNS.extend(('fix_x', 'fix_y'))
 
 
 def model_settings(iterations=350, depth=5, learning_rate=0.05, seed=7, thread_count=4):
@@ -42,7 +40,7 @@ def minutes_since(now, event):
 
 
 def make_features(report, logs):
-    """Build one row from the report's GPS and logs visible at that time."""
+    """Build one row from the report clock and logs visible at that time."""
     checkpoint = report.time
     visible = ordered_logs(logs.loc[logs['time'] <= checkpoint])
     history = list(visible.itertuples(index=False))
@@ -68,12 +66,6 @@ def make_features(report, logs):
         for name in LOG_EVENTS:
             features[f'{name}_{window}'] = recent.count(name)
 
-    x = getattr(report, 'gps_x_km', np.nan)
-    y = getattr(report, 'gps_y_km', np.nan)
-    available = pd.notna(x) and pd.notna(y) and np.isfinite([x, y]).all()
-    # These are normalized image coordinates, with rows increasing downward.
-    features['fix_x'] = x / 10 if available else np.nan
-    features['fix_y'] = 1 - y / 10 if available else np.nan
     return features
 
 
@@ -89,18 +81,18 @@ def make_day_examples(reports, logs):
     return pd.DataFrame(rows)
 
 
-def load_examples(source_path, fixes, day_ids=None):
+def load_examples(source_path, day_ids=None):
     """Load tabular features without reading PNGs into memory."""
     ids = get_day_ids(source_path) if day_ids is None else list(day_ids)
-    if not ids:
-        raise ValueError('Choose at least one day')
+    if not ids or len(ids) != len(set(ids)):
+        raise ValueError('Choose a nonempty selection of distinct days')
     return pd.concat([
-        make_day_examples(*get_day(day, source_path, fixes, include_png=False)) for day in ids
+        make_day_examples(*get_day(day, source_path)) for day in ids
     ], ignore_index=True)
 
 
-def train_pipeline(source_path=TRAIN_PATH, fixes=None, *, day_ids=None, settings=None, checkpoint_path=None):
-    examples = load_examples(source_path, fixes, day_ids)
+def train_pipeline(source_path=TRAIN_PATH, *, day_ids=None, settings=None, checkpoint_path=None):
+    examples = load_examples(source_path, day_ids)
     model = CatBoostClassifier(**(settings if settings is not None else model_settings()))
     model.fit(examples[FEATURE_COLUMNS], examples['target_zone'], cat_features=CATEGORICAL_FEATURES)
     if checkpoint_path is not None:
@@ -118,19 +110,21 @@ def save_checkpoint(path, model):
 def load_checkpoint(path=CHECKPOINT_PATH):
     model = CatBoostClassifier()
     model.load_model(str(path), format='cbm')
+    if model.feature_names_ != FEATURE_COLUMNS:
+        raise ValueError(f'{path} does not match the current CatBoost feature schema')
     return model
 
 
 def zone_probabilities(model, examples):
-    """Return one column per zone in the same order used by the GRU."""
+    """Return one column per zone in the submission class order."""
     probabilities = model.predict_proba(examples[FEATURE_COLUMNS])
     output = np.zeros((len(examples), len(ZONES)))
     output[:, [ZONES.index(zone) for zone in model.classes_]] = probabilities
     return output
 
 
-def evaluate_pipeline(model, source_path, fixes, *, day_ids=None):
-    examples = load_examples(source_path, fixes, day_ids)
+def evaluate_pipeline(model, source_path, *, day_ids=None):
+    examples = load_examples(source_path, day_ids)
     probs = zone_probabilities(model, examples)
     labels = [ZONES.index(zone) for zone in examples['target_zone']]
     predictions = examples[['day_id', 'checkpoint', 'target_time', 'target_zone']].copy()
@@ -141,19 +135,19 @@ def evaluate_pipeline(model, source_path, fixes, *, day_ids=None):
     return predictions, *summarize_results(predictions)
 
 
-def validate_pipeline(model, fixes=None, source_path=VAL_PATH, **kwargs):
-    return evaluate_pipeline(model, source_path, fixes, **kwargs)
+def validate_pipeline(model, source_path=VAL_PATH, *, day_ids=None):
+    return evaluate_pipeline(model, source_path, day_ids=day_ids)
 
 
-def test_pipeline(model, fixes=None, source_path=TEST_PATH, **kwargs):
-    return evaluate_pipeline(model, source_path, fixes, **kwargs)
+def test_pipeline(model, source_path=TEST_PATH, *, day_ids=None):
+    return evaluate_pipeline(model, source_path, day_ids=day_ids)
 
 
 def predict_pipeline(model, reports, logs, checkpoint):
     """Predict from a visible report without reading its future target."""
     report = reports.loc[reports['time'] == checkpoint]
-    if len(report) != 1:
-        raise ValueError('Choose a report timestamp from the day')
+    if len(report) != 1 or report['report_index'].iloc[0] == 8:
+        raise ValueError('Choose a forecast report timestamp from the day')
     features = make_features(next(report.itertuples(index=False)), logs)
     probs = zone_probabilities(model, pd.DataFrame([features]))[0]
     return ZONES[int(probs.argmax())], dict(zip(ZONES, probs))

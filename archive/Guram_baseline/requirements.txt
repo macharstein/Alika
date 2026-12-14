@@ -1,0 +1,4 @@
+-r ../../requirements.txt
+pillow>=9
+torch>=2.0
+ipython>=8
