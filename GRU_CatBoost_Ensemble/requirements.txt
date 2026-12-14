@@ -1,0 +1,2 @@
+-r ../Guram_improved/requirements.txt
+-r ../Shallow_baseline/requirements.txt

@@ -1,0 +1,2 @@
+-r ../Shallow_baseline/requirements.txt
+torch>=2.2

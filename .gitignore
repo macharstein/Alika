@@ -15,3 +15,8 @@ data/**/png/
 data_2/
 data/data/**/*.db
 data/
+# Local retraining checkpoints. Bundled selected models are tracked.
+Guram_improved/checkpoints/*_training.pt
+Shallow_baseline/checkpoints/catboost_trained.cbm
+CatBoost_GRU/checkpoints/tabular_gru_trained.pt
+GRU_CatBoost_Ensemble/checkpoints/ensemble_trained.pt
