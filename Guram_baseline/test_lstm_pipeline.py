@@ -1,38 +1,24 @@
-"""Focused checks for the beginner-friendly baseline cells, without running plotting cells."""
-import ast
-from contextlib import closing
-import io
-import json
+"""Focused checks for the baseline helpers without running notebook examples."""
+from functools import partial
 from pathlib import Path
-import sqlite3
 
 import numpy as np
 import pandas as pd
-from PIL import Image
 import pytest
 import torch
+
+from Guram_baseline import helpers
 
 
 @pytest.fixture(scope='module')
 def baseline():
     folder = Path(__file__).parent
-    notebook = json.loads((folder / 'data.ipynb').read_text())
-    scope = dict(pd=pd, np=np, torch=torch, sqlite3=sqlite3, closing=closing,
-                 Path=Path, io=io, Image=Image, db_path=folder.parent / 'data/train/lion_train.db')
-    # Only definitions from earlier sections are needed by the baseline.
-    for i in [8, 11, 20, 21]:
-        tree = ast.parse(''.join(notebook['cells'][i]['source']))
-        definitions = [node for node in tree.body if isinstance(node, ast.FunctionDef)]
-        exec(compile(ast.Module(body=definitions, type_ignores=[]), '<gathering>', 'exec'), scope)
-    for cell in notebook['cells']:
-        part = cell.get('metadata', {}).get('lstm_part', '')
-        if part and part[:2] <= '06':
-            exec(''.join(cell['source']), scope)
-            if part == '01_settings':
-                scope['DEVICE'] = 'cpu'
+    scope = vars(helpers).copy()
+    # Keep general pipeline checks deterministic; device tests override this.
+    for name in ['create_model', 'load_checkpoint', 'train_pipeline']:
+        scope[name] = partial(scope[name], device='cpu')
     torch.set_num_threads(1)
-    scope['display'] = lambda value: None
-    scope['source'] = scope['db_path']
+    scope['source'] = folder.parent / 'data/train/lion_train.db'
     scope['categories'] = scope['get_categories'](scope['source'])
     scope['settings'] = scope['get_model_settings'](scope['source'])
     scope['zones'] = [z for z in scope['categories']['zone'] if z not in ['NONE', 'UNKNOWN']]
