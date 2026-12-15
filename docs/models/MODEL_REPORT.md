@@ -97,20 +97,22 @@ flowchart TD
 
 ## Standalone model results
 
+Accuracy intervals and chart error bars show the 2.5th and 97.5th percentiles of 5,000 bootstrap samples of whole days (seed 7). The resampling keeps forecasts from one day together and estimates uncertainty for each fixed checkpoint.
+
 <!-- comparison:start -->
 | Model | Validation log loss | Validation accuracy | Test log loss | Test accuracy |
 | --- | ---: | ---: | ---: | ---: |
-| SimpleCNN | 0.9574 | 63.95% | 0.9617 | 64.23% |
-| Shallow_baseline | 0.8352 | 65.57% | 0.8475 | 65.81% |
-| GRU_model | 0.8593 | 64.25% | 0.8760 | 64.29% |
+| SimpleCNN | 0.9574 | 63.95% [62.83%, 65.04%] | 0.9617 | 64.23% [62.88%, 65.54%] |
+| Shallow_baseline | 0.8352 | 65.57% [64.49%, 66.63%] | 0.8475 | 65.81% [64.52%, 67.14%] |
+| GRU_model | 0.8593 | 64.25% [63.12%, 65.36%] | 0.8760 | 64.29% [62.99%, 65.56%] |
 
 ### Reference strategies
 
 | Rule | Validation accuracy | Test accuracy |
 | --- | ---: | ---: |
-| Overall majority | 23.37% | 23.11% |
-| Majority by interval | 39.90% | 41.06% |
-| Persistence | 42.96% | 43.09% |
+| Overall majority | 23.37% [22.20%, 24.58%] | 23.11% [21.70%, 24.50%] |
+| Majority by interval | 39.90% [38.46%, 41.33%] | 41.06% [39.45%, 42.68%] |
+| Persistence | 42.96% [42.01%, 43.91%] | 43.09% [41.96%, 44.21%] |
 <!-- comparison:end -->
 
 Both majority rules use the 12,775 **training targets** to choose their answers. Those choices stay fixed throughout validation and testing.
@@ -123,11 +125,13 @@ The rules make a single choice, so the comparison uses accuracy for them. Time-s
 
 ### Forecasts where the zone changes or stays the same
 
+<!-- groups:start -->
 | Model | Same zone · 2,202 test forecasts | Changed zone · 2,908 test forecasts |
 | --- | ---: | ---: |
-| CatBoost | 1,798 correct (81.65%) | 1,565 correct (53.82%) |
-| GRU | 1,727 correct (78.43%) | 1,558 correct (53.58%) |
-| SimpleCNN | 1,722 correct (78.20%) | 1,560 correct (53.65%) |
+| CatBoost | 1,798 correct · 81.65% [80.08%, 83.22%] | 1,565 correct · 53.82% [51.96%, 55.72%] |
+| GRU | 1,727 correct · 78.43% [76.61%, 80.22%] | 1,558 correct · 53.58% [51.70%, 55.46%] |
+| SimpleCNN | 1,722 correct · 78.20% [76.39%, 80.03%] | 1,560 correct · 53.65% [51.81%, 55.43%] |
+<!-- groups:end -->
 
 The GRU and SimpleCNN differed by only three correct predictions on test. Their probability estimates differed more. The GRU reduced average log loss from 0.9617 to 0.8760, an 8.9% reduction. The models used different training schedules, so this comparison alone cannot isolate the effect of recurrence.
 
@@ -139,29 +143,33 @@ Each validation interval has 1,095 forecasts and each test interval has 730. The
 
 [![Validation accuracy by forecast interval](forecast_accuracy_val.png)](forecast_accuracy_val.png)
 
+<!-- val:start -->
 | Forecast interval | Most frequent training zone | Overall majority | By interval | Persistence | CatBoost | GRU | SimpleCNN |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 08:00 → 11:00 | Shade | 40.73% | 39.00% | 18.26% | 63.29% | **64.02%** | 63.93% |
-| 11:00 → 14:00 | Shade | 18.72% | 53.24% | 66.48% | **87.31%** | 86.85% | 87.12% |
-| 14:00 → 17:00 | Shade | 12.15% | 37.81% | 65.30% | **67.03%** | 65.57% | 66.67% |
-| 17:00 → 20:00 | Hunting ground | 17.63% | **48.31%** | 22.28% | 47.76% | 47.40% | 46.39% |
-| 20:00 → 23:00 | Plain | 38.26% | 38.26% | 31.87% | **61.64%** | 59.00% | 61.28% |
-| 23:00 → 02:00 | Feeding spot | 14.70% | 31.42% | 39.27% | **68.68%** | 66.94% | 66.03% |
-| 02:00 → 05:00 | Feeding spot | 21.37% | 31.23% | 57.26% | **63.29%** | 60.00% | 56.26% |
+| 08:00 → 11:00 | Shade | 40.73% [37.81%, 43.65%] | 39.00% [36.16%, 41.92%] | 18.26% [15.89%, 20.55%] | 63.29% [60.46%, 66.21%] | **64.02% [61.19%, 66.85%]** | 63.93% [61.00%, 66.85%] |
+| 11:00 → 14:00 | Shade | 18.72% [16.44%, 21.10%] | 53.24% [50.23%, 56.16%] | 66.48% [63.65%, 69.32%] | **87.31% [85.21%, 89.22%]** | 86.85% [84.75%, 88.77%] | 87.12% [85.02%, 89.04%] |
+| 14:00 → 17:00 | Shade | 12.15% [10.32%, 14.16%] | 37.81% [34.98%, 40.55%] | 65.30% [62.47%, 68.04%] | **67.03% [64.29%, 69.77%]** | 65.57% [62.74%, 68.40%] | 66.67% [63.84%, 69.41%] |
+| 17:00 → 20:00 | Hunting ground | 17.63% [15.43%, 20.00%] | **48.31% [45.30%, 51.32%]** | 22.28% [19.91%, 24.84%] | 47.76% [44.84%, 50.78%] | 47.40% [44.47%, 50.41%] | 46.39% [43.47%, 49.41%] |
+| 20:00 → 23:00 | Plain | 38.26% [35.34%, 41.19%] | 38.26% [35.34%, 41.19%] | 31.87% [29.13%, 34.61%] | **61.64% [58.81%, 64.57%]** | 59.00% [56.07%, 61.92%] | 61.28% [58.36%, 64.20%] |
+| 23:00 → 02:00 | Feeding spot | 14.70% [12.60%, 16.80%] | 31.42% [28.58%, 34.16%] | 39.27% [36.34%, 42.19%] | **68.68% [65.94%, 71.42%]** | 66.94% [64.02%, 69.68%] | 66.03% [63.29%, 68.86%] |
+| 02:00 → 05:00 | Feeding spot | 21.37% [19.00%, 23.65%] | 31.23% [28.40%, 33.97%] | 57.26% [54.34%, 60.09%] | **63.29% [60.46%, 66.03%]** | 60.00% [57.08%, 62.83%] | 56.26% [53.33%, 59.09%] |
+<!-- val:end -->
 
 ### Held-out test
 
 [![Test accuracy by forecast interval](forecast_accuracy_test.png)](forecast_accuracy_test.png)
 
+<!-- test:start -->
 | Forecast interval | Most frequent training zone | Overall majority | By interval | Persistence | CatBoost | GRU | SimpleCNN |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 08:00 → 11:00 | Shade | 35.62% | 41.23% | 17.81% | **61.92%** | 58.08% | 61.78% |
-| 11:00 → 14:00 | Shade | 16.71% | 55.34% | 69.86% | 89.86% | 89.73% | **90.27%** |
-| 14:00 → 17:00 | Shade | 10.68% | 40.27% | 64.66% | **65.75%** | 64.79% | 64.11% |
-| 17:00 → 20:00 | Hunting ground | 19.73% | 48.63% | 18.90% | 48.49% | **50.14%** | 48.22% |
-| 20:00 → 23:00 | Plain | 41.23% | 41.23% | 33.56% | **62.74%** | 61.78% | 62.05% |
-| 23:00 → 02:00 | Feeding spot | 14.79% | 30.41% | 38.49% | 66.30% | **66.85%** | 66.58% |
-| 02:00 → 05:00 | Feeding spot | 23.01% | 30.27% | 58.36% | **65.62%** | 58.63% | 56.58% |
+| 08:00 → 11:00 | Shade | 35.62% [32.19%, 39.18%] | 41.23% [37.67%, 44.79%] | 17.81% [15.07%, 20.55%] | **61.92% [58.36%, 65.35%]** | 58.08% [54.52%, 61.64%] | 61.78% [58.22%, 65.34%] |
+| 11:00 → 14:00 | Shade | 16.71% [13.97%, 19.45%] | 55.34% [51.64%, 58.90%] | 69.86% [66.44%, 73.15%] | 89.86% [87.53%, 92.05%] | 89.73% [87.53%, 91.92%] | **90.27% [88.08%, 92.33%]** |
+| 14:00 → 17:00 | Shade | 10.68% [8.49%, 13.01%] | 40.27% [36.71%, 43.84%] | 64.66% [61.10%, 68.08%] | **65.75% [62.33%, 69.18%]** | 64.79% [61.37%, 68.22%] | 64.11% [60.68%, 67.53%] |
+| 17:00 → 20:00 | Hunting ground | 19.73% [16.85%, 22.60%] | 48.63% [45.07%, 52.33%] | 18.90% [16.16%, 21.78%] | 48.49% [44.79%, 52.19%] | **50.14% [46.58%, 53.84%]** | 48.22% [44.66%, 51.92%] |
+| 20:00 → 23:00 | Plain | 41.23% [37.67%, 44.79%] | 41.23% [37.67%, 44.79%] | 33.56% [30.14%, 36.99%] | **62.74% [59.31%, 66.16%]** | 61.78% [58.22%, 65.34%] | 62.05% [58.49%, 65.48%] |
+| 23:00 → 02:00 | Feeding spot | 14.79% [12.19%, 17.40%] | 30.41% [27.26%, 33.70%] | 38.49% [35.07%, 41.92%] | 66.30% [62.88%, 69.73%] | **66.85% [63.42%, 70.27%]** | 66.58% [63.15%, 70.00%] |
+| 02:00 → 05:00 | Feeding spot | 23.01% [20.14%, 26.16%] | 30.27% [27.12%, 33.56%] | 58.36% [54.93%, 61.92%] | **65.62% [62.19%, 69.04%]** | 58.63% [55.07%, 62.33%] | 56.58% [53.01%, 60.14%] |
+<!-- test:end -->
 
 The largest gap between CatBoost and the GRU came at 02:00 → 05:00. CatBoost made 479 correct forecasts and the GRU made 428. That 51-forecast difference accounts for about two thirds of CatBoost’s overall lead. At 17:00 → 20:00, the GRU led with 50.14% accuracy, while the interval rule reached 48.63%.
 

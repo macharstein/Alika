@@ -12,12 +12,13 @@ from tools.verify_release import ROW_HASHES, verify_release
 def submission_files():
     yield from ('README.md', 'requirements.txt', 'conftest.py', 'pytest.ini',
                 'data_2/split_plan.json', 'tools/__init__.py', 'tools/forecast_data.py',
-                'tools/compare_forecasts.py', 'tools/verify_release.py')
+                'tools/compare_forecasts.py', 'tools/verify_release.py',
+                'tools/report_studies.py', 'docs/ALIKA_PROJECT_REPORT.pdf')
     for path in ROW_HASHES:
         yield path.relative_to(ROOT).as_posix()
     for file in ('MODEL_REPORT.md', 'catboost.mmd', 'simplecnn.mmd', 'gru.mmd',
                  'forecast_metrics.json', 'forecast_comparison.png', 'forecast_zone_distribution.png',
-                 'forecast_accuracy_val.png', 'forecast_accuracy_test.png'):
+                 'forecast_accuracy_val.png', 'forecast_accuracy_test.png', 'report_studies.json'):
         yield f'docs/models/{file}'
     for name, (_, checkpoint) in MODELS.items():
         yield checkpoint

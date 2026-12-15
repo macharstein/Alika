@@ -28,6 +28,9 @@ INTERVALS = ('08:00', '11:00', '14:00', '17:00', '20:00', '23:00', '02:00')
 TARGET_CLOCKS = ('11:00', '14:00', '17:00', '20:00', '23:00', '02:00', '05:00')
 START_MARKER = '<!-- comparison:start -->'
 END_MARKER = '<!-- comparison:end -->'
+BOOTSTRAP = dict(unit='day', samples=5000, seed=7, confidence=0.95)
+RULE_LABELS = {'global': 'Overall majority', 'time_only': 'Majority by interval',
+               'persistence': 'Persistence'}
 
 
 def checkpoint_identity(name):
@@ -98,9 +101,55 @@ def match_results(measurements, database):
     return paired
 
 
-def summarize(rows):
-    return dict(forecasts=len(rows), correct=int(rows['correct'].sum()),
-                accuracy=float(rows['correct'].mean()), log_loss=float(rows['loss'].mean()))
+def bootstrap_accuracy(rows, selections):
+    """Resample the same ordered days for every model, rule and accuracy slice."""
+    days = pd.Index(sorted(rows.day_id.unique()))
+    totals, successes = [], []
+    for selected in selections.values():
+        grouped = rows.loc[selected].groupby('day_id')['correct'].agg(['size', 'sum'])
+        grouped = grouped.reindex(days, fill_value=0)
+        totals.append(grouped['size'].to_numpy())
+        successes.append(grouped['sum'].to_numpy())
+    totals, successes = np.column_stack(totals), np.column_stack(successes)
+    if not len(days) or np.any(totals.sum(axis=0) == 0):
+        raise ValueError('Each accuracy slice must contain forecasts')
+
+    sampler = np.random.default_rng(BOOTSTRAP['seed'])
+    estimates = []
+    for first in range(0, BOOTSTRAP['samples'], 128):
+        size = min(128, BOOTSTRAP['samples'] - first)
+        sampled_days = sampler.integers(len(days), size=(size, len(days)))
+        denominators = totals[sampled_days].sum(axis=1)
+        numerators = successes[sampled_days].sum(axis=1)
+        estimates.append(np.divide(numerators, denominators,
+                                   out=np.full(denominators.shape, np.nan),
+                                   where=denominators > 0))
+    values = np.concatenate(estimates)
+    results = {}
+    for index, name in enumerate(selections):
+        finite = values[np.isfinite(values[:, index]), index]
+        tail = (1 - BOOTSTRAP['confidence']) / 2
+        interval = np.quantile(finite, [tail, 1 - tail])
+        correct, forecasts = int(successes[:, index].sum()), int(totals[:, index].sum())
+        results[name] = dict(forecasts=forecasts, correct=correct, accuracy=correct / forecasts,
+                             accuracy_ci=interval.tolist(),
+                             accuracy_bootstrap_sd=float(finite.std(ddof=1)),
+                             bootstrap_samples=len(finite))
+    return results
+
+
+def accuracy_summaries(rows, *, model):
+    changed = rows.target_zone.ne(rows.current_zone)
+    selections = {'overall': rows.day_id.notna(), **{
+        start: rows.checkpoint.eq(start) for start in INTERVALS}}
+    if model:
+        selections.update(changes=changed, stays=~changed)
+    results = bootstrap_accuracy(rows, selections)
+    if model:
+        for key, selected in selections.items():
+            results[key]['log_loss'] = float(rows.loc[selected, 'loss'].mean())
+    intervals = {start: results.pop(start) for start in INTERVALS}
+    return dict(results, intervals=intervals)
 
 
 def write_json(path, value):
@@ -109,18 +158,12 @@ def write_json(path, value):
 
 
 def evaluate(name, device):
-    entry = checkpoint_identity(name)
+    entry = dict(checkpoint_identity(name), accuracy_uncertainty=BOOTSTRAP)
     for split, path in SPLITS.items():
         rows = match_results(score(name, split, device), path)
         with atomic_output(OUTPUTS / f'{name}_{split}.csv') as temporary:
             rows.to_csv(temporary, index=False)
-        changed = rows.target_zone != rows.current_zone
-        entry[split] = {
-            'overall': summarize(rows),
-            'changes': summarize(rows[changed]),
-            'stays': summarize(rows[~changed]),
-            'intervals': {start: summarize(rows[rows['checkpoint'] == start]) for start in INTERVALS},
-        }
+        entry[split] = accuracy_summaries(rows, model=True)
         overall = entry[split]['overall']
         print(f"{MODELS[name][0]} {split} | {overall['forecasts']} forecasts | "
               f"log loss {overall['log_loss']:.4f} | accuracy {overall['accuracy']:.2%}",
@@ -136,9 +179,6 @@ def reference_scores():
         return pd.crosstab(rows.checkpoint, rows.target_zone).reindex(
             index=INTERVALS, columns=ZONES, fill_value=0)
 
-    def accuracy(correct):
-        return dict(forecasts=len(correct), correct=int(correct.sum()), accuracy=float(correct.mean()))
-
     training = counts(expected_rows(TRAIN_PATH))
     majority = training.sum().idxmax()
     by_time = training.idxmax(axis=1)
@@ -151,10 +191,8 @@ def reference_scores():
         predictions = {'global': majority, 'time_only': rows.checkpoint.map(by_time),
                        'persistence': rows.current_zone}
         for name, prediction in predictions.items():
-            correct = rows.target_zone.eq(prediction)
-            rules[name][split] = dict(
-                overall=accuracy(correct),
-                intervals={start: accuracy(correct[rows.checkpoint == start]) for start in INTERVALS})
+            rules[name][split] = accuracy_summaries(
+                rows.assign(correct=rows.target_zone.eq(prediction)), model=False)
     return dict(baselines=rules, zone_counts=distributions)
 
 
@@ -167,10 +205,12 @@ def collect():
         identity = checkpoint_identity(name)
         fresh = OUTPUTS / f'{name}.json'
         entry = json.loads(fresh.read_text()) if fresh.exists() else {}
-        if entry.get('sha256') != identity['sha256']:
+        if (entry.get('sha256') != identity['sha256']
+                or entry.get('accuracy_uncertainty') != BOOTSTRAP):
             entry = previous.get(name, {})
-        if entry.get('sha256') != identity['sha256']:
-            raise ValueError(f'Run --evaluate {name} for the current checkpoint before collecting')
+        if (entry.get('sha256') != identity['sha256']
+                or entry.get('accuracy_uncertainty') != BOOTSTRAP):
+            raise ValueError(f'Run --evaluate {name} to score the current checkpoint with intervals')
         for split, days in [('val', 1095), ('test', 730)]:
             results = entry[split]
             intervals = results['intervals']
@@ -180,8 +220,14 @@ def collect():
                     or sum(row['correct'] for row in intervals.values()) != results['overall']['correct']):
                 raise ValueError(f'Incomplete or inconsistent results for {name} on {split}')
         entries[name] = {**entry, **identity}
-    write_json(metrics_path, {'dataset': 'data_2 v6.1', 'models': entries, **reference_scores()})
+    write_json(metrics_path, {'dataset': 'data_2 v6.1', 'accuracy_uncertainty': BOOTSTRAP,
+                              'models': entries, **reference_scores()})
     return entries
+
+
+def accuracy_label(score):
+    low, high = score['accuracy_ci']
+    return f"{score['accuracy']:.2%} [{low:.2%}, {high:.2%}]"
 
 
 def update_report(entries):
@@ -192,7 +238,7 @@ def update_report(entries):
         for split in SPLITS:
             overall = entries.get(name, {}).get(split, {}).get('overall')
             if overall:
-                values.extend((f"{overall['log_loss']:.4f}", f"{overall['accuracy']:.2%}"))
+                values.extend((f"{overall['log_loss']:.4f}", accuracy_label(overall)))
             else:
                 values.extend(('Pending', 'Pending'))
         lines.append('| ' + ' | '.join([label, *values]) + ' |')
@@ -200,16 +246,42 @@ def update_report(entries):
     lines.extend(['', '### Reference strategies', '',
                   '| Rule | Validation accuracy | Test accuracy |',
                   '| --- | ---: | ---: |'])
-    for name, title in [('global', 'Overall majority'), ('time_only', 'Majority by interval'),
-                        ('persistence', 'Persistence')]:
+    for name, title in RULE_LABELS.items():
         rule = metrics['baselines'][name]
-        lines.append(f"| {title} | {rule['val']['overall']['accuracy']:.2%} | "
-                     f"{rule['test']['overall']['accuracy']:.2%} |")
+        lines.append(f"| {title} | {accuracy_label(rule['val']['overall'])} | "
+                     f"{accuracy_label(rule['test']['overall'])} |")
     path = DOCS / 'MODEL_REPORT.md'
-    before, remainder = path.read_text().split(START_MARKER, 1)
-    _, after = remainder.split(END_MARKER, 1)
+    report = path.read_text()
+
+    def replace_table(report, start, end, rows):
+        before, remainder = report.split(start, 1)
+        _, after = remainder.split(end, 1)
+        return before + start + '\n' + '\n'.join(rows) + '\n' + end + after
+
+    report = replace_table(report, START_MARKER, END_MARKER, lines)
+    groups = ['| Model | Same zone · 2,202 test forecasts | Changed zone · 2,908 test forecasts |',
+              '| --- | ---: | ---: |']
+    for name, label in [('catboost', 'CatBoost'), ('gru', 'GRU'), ('simplecnn', 'SimpleCNN')]:
+        scores = entries[name]['test']
+        cells = [f"{scores[group]['correct']:,} correct · {accuracy_label(scores[group])}"
+                 for group in ('stays', 'changes')]
+        groups.append('| ' + ' | '.join([label, *cells]) + ' |')
+    report = replace_table(report, '<!-- groups:start -->', '<!-- groups:end -->', groups)
+    for split in SPLITS:
+        table = ['| Forecast interval | Most frequent training zone | Overall majority | By interval | Persistence | CatBoost | GRU | SimpleCNN |',
+                 '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |']
+        names = (*RULE_LABELS, 'catboost', 'gru', 'simplecnn')
+        scores = {**metrics['baselines'], **entries}
+        for start, target in zip(INTERVALS, TARGET_CLOCKS):
+            values = [scores[name][split]['intervals'][start] for name in names]
+            best = max(value['accuracy'] for value in values)
+            cells = [f'**{accuracy_label(value)}**' if value['accuracy'] == best
+                     else accuracy_label(value) for value in values]
+            zone = metrics['baselines']['time_only']['predicted_zones'][start]
+            table.append('| ' + ' | '.join([f'{start} → {target}', zone, *cells]) + ' |')
+        report = replace_table(report, f'<!-- {split}:start -->', f'<!-- {split}:end -->', table)
     with atomic_output(path) as temporary:
-        temporary.write_text(before + START_MARKER + '\n' + '\n'.join(lines) + '\n' + END_MARKER + after)
+        temporary.write_text(report)
 
 
 def render(entries):
@@ -241,6 +313,12 @@ def render(entries):
         axis.spines[:].set_visible(False)
         axis.tick_params(length=0, pad=7)
 
+    def error_bars(summaries):
+        values = np.array([summary['accuracy'] for summary in summaries])
+        low, high = np.array([summary['accuracy_ci'] for summary in summaries]).T
+        return np.maximum(0, np.array([values - low, high - values]))
+
+    caps = dict(ecolor='#203449', capsize=3, elinewidth=1)
     fig, axes = plt.subplots(1, 2, figsize=(13, 5), layout='constrained',
                              gridspec_kw={'width_ratios': [1.8, 1]})
     for axis, key, title in zip(axes, ('accuracy', 'log_loss'),
@@ -248,8 +326,11 @@ def render(entries):
         names = [name for name in styles if key == 'accuracy' or name in models]
         x = np.arange(len(names))
         for split, offset, color in [('val', -.19, '#8eb8d8'), ('test', .19, '#194d75')]:
-            values = [scores[name][split]['overall'][key] for name in names]
+            summaries = [scores[name][split]['overall'] for name in names]
+            values = [row[key] for row in summaries]
             bars = axis.bar(x + offset, values, .36, color=color,
+                            yerr=error_bars(summaries) if key == 'accuracy' else None,
+                            error_kw=caps,
                             label='Validation' if split == 'val' else 'Test')
             labels = [f'{v:.1%}' if key == 'accuracy' else f'{v:.3f}' for v in values]
             axis.bar_label(bars, labels=labels, fontsize=9, padding=4)
@@ -271,7 +352,9 @@ def render(entries):
             intervals = scores[name][split]['intervals']
             values = [intervals[start]['accuracy'] for start in INTERVALS]
             if name in models:
-                bars = axis.bar(x + (index - 1) * .23, values, .215, color=color, label=title)
+                bars = axis.bar(x + (index - 1) * .23, values, .215, color=color, label=title,
+                                yerr=error_bars([intervals[start] for start in INTERVALS]),
+                                error_kw=caps)
                 axis.bar_label(bars, labels=[f'{v:.1%}' for v in values], padding=4, fontsize=9,
                                bbox=dict(facecolor='white', edgecolor='none', pad=.5), zorder=5)
             else:

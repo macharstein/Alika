@@ -21,6 +21,19 @@ python -m tools.compare_forecasts --evaluate catboost --evaluate simplecnn --eva
 
 Scoring uses the bundled checkpoints. It writes one CSV per model and split under `outputs/final_model_comparison/` and refreshes the comparison table, figures and [metrics](docs/models/forecast_metrics.json). Use `--device cpu` for CPU inference. Log loss can vary slightly across devices.
 
+## Reproduce the written report studies
+
+The [AI2210 report](docs/ALIKA_PROJECT_REPORT.pdf) includes validation ablations and a separate public-event generation study. Use the same environment and verified databases as the comparison. The following commands fit the validation variants, score the two GRU input changes, train the reduced event GRU and collect [study results](docs/models/report_studies.json).
+
+```sh
+python -m tools.report_studies catboost
+python -m tools.report_studies gru
+python -m tools.report_studies events
+python -m tools.report_studies collect
+```
+
+The model comparison uses 5,000 bootstrap samples of whole days for its 95% accuracy intervals. The event generator selects its epoch and sampling temperature on validation. Both studies record their seeds and retain the three bundled forecast checkpoints.
+
 ## Run a notebook
 
 Launch `jupyter lab` from the project root and choose the kernel with the installed dependencies. Set `RUN_FULL_TRAIN = False` before running to evaluate the bundled model. CatBoost and GRU default to full training and validation. Their held-out test cells use `RUN_TEST`. SimpleCNN defaults to its bundled model, with a four-day training check and full validation and test evaluation.

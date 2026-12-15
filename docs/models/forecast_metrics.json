@@ -1,71 +1,143 @@
 {
   "dataset": "data_2 v6.1",
+  "accuracy_uncertainty": {
+    "unit": "day",
+    "samples": 5000,
+    "seed": 7,
+    "confidence": 0.95
+  },
   "models": {
     "simplecnn": {
       "label": "SimpleCNN",
       "checkpoint": "SimpleCNN/checkpoints/cnn.pt",
       "sha256": "0c198ad8a3e0195003e00c0f060b19ea15d14952216ff691ddcf410b027775a3",
+      "accuracy_uncertainty": {
+        "unit": "day",
+        "samples": 5000,
+        "seed": 7,
+        "confidence": 0.95
+      },
       "val": {
         "overall": {
           "forecasts": 7665,
           "correct": 4902,
           "accuracy": 0.6395303326810177,
-          "log_loss": 0.9574281285551485
+          "accuracy_ci": [
+            0.6283072407045011,
+            0.6503587736464449
+          ],
+          "accuracy_bootstrap_sd": 0.005681913003769002,
+          "bootstrap_samples": 5000,
+          "log_loss": 0.9574281144012807
         },
         "changes": {
           "forecasts": 4372,
           "correct": 2358,
           "accuracy": 0.5393412625800549,
-          "log_loss": 1.2189300258761147
+          "accuracy_ci": [
+            0.5243317340644277,
+            0.55484793117653
+          ],
+          "accuracy_bootstrap_sd": 0.007801234773562794,
+          "bootstrap_samples": 5000,
+          "log_loss": 1.2189299988622713
         },
         "stays": {
           "forecasts": 3293,
           "correct": 2544,
           "accuracy": 0.772547828727604,
-          "log_loss": 0.6102412791511814
+          "accuracy_ci": [
+            0.7568774582353418,
+            0.788025979467485
+          ],
+          "accuracy_bootstrap_sd": 0.007912415649360677,
+          "bootstrap_samples": 5000,
+          "log_loss": 0.61024128207105
         },
         "intervals": {
           "08:00": {
             "forecasts": 1095,
             "correct": 700,
             "accuracy": 0.639269406392694,
-            "log_loss": 0.9382992641566551
+            "accuracy_ci": [
+              0.6100456621004566,
+              0.6684931506849315
+            ],
+            "accuracy_bootstrap_sd": 0.014753369494749815,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.9382992433766796
           },
           "11:00": {
             "forecasts": 1095,
             "correct": 954,
             "accuracy": 0.8712328767123287,
-            "log_loss": 0.35095245558966526
+            "accuracy_ci": [
+              0.8502283105022831,
+              0.8904109589041096
+            ],
+            "accuracy_bootstrap_sd": 0.010110015297792,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.3509524597633273
           },
           "14:00": {
             "forecasts": 1095,
             "correct": 730,
             "accuracy": 0.6666666666666666,
-            "log_loss": 0.7953385757122903
+            "accuracy_ci": [
+              0.6383561643835617,
+              0.6940639269406392
+            ],
+            "accuracy_bootstrap_sd": 0.014298187587623083,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.7953385695051742
           },
           "17:00": {
             "forecasts": 1095,
             "correct": 508,
             "accuracy": 0.4639269406392694,
-            "log_loss": 1.3531000758823195
+            "accuracy_ci": [
+              0.434703196347032,
+              0.4940639269406393
+            ],
+            "accuracy_bootstrap_sd": 0.015202305133388955,
+            "bootstrap_samples": 5000,
+            "log_loss": 1.3531000483117692
           },
           "20:00": {
             "forecasts": 1095,
             "correct": 671,
             "accuracy": 0.6127853881278539,
-            "log_loss": 1.1053218493214303
+            "accuracy_ci": [
+              0.5835616438356165,
+              0.6420091324200913
+            ],
+            "accuracy_bootstrap_sd": 0.014617319544590092,
+            "bootstrap_samples": 5000,
+            "log_loss": 1.1053218383626953
           },
           "23:00": {
             "forecasts": 1095,
             "correct": 723,
             "accuracy": 0.6602739726027397,
-            "log_loss": 0.9311916212443544
+            "accuracy_ci": [
+              0.6328767123287671,
+              0.6885844748858447
+            ],
+            "accuracy_bootstrap_sd": 0.014388988521907339,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.9311916091787767
           },
           "02:00": {
             "forecasts": 1095,
             "correct": 616,
             "accuracy": 0.5625570776255707,
-            "log_loss": 1.2277930579793248
+            "accuracy_ci": [
+              0.5333333333333333,
+              0.5908675799086758
+            ],
+            "accuracy_bootstrap_sd": 0.01482528698708257,
+            "bootstrap_samples": 5000,
+            "log_loss": 1.2277930323105437
           }
         }
       },
@@ -74,62 +146,122 @@
           "forecasts": 5110,
           "correct": 3282,
           "accuracy": 0.6422700587084149,
-          "log_loss": 0.9616829621420329
+          "accuracy_ci": [
+            0.6287671232876713,
+            0.6553816046966732
+          ],
+          "accuracy_bootstrap_sd": 0.006725290481882792,
+          "bootstrap_samples": 5000,
+          "log_loss": 0.961682949095845
         },
         "changes": {
           "forecasts": 2908,
           "correct": 1560,
           "accuracy": 0.5364511691884457,
-          "log_loss": 1.2359533124765822
+          "accuracy_ci": [
+            0.5180806675938804,
+            0.5543297370353588
+          ],
+          "accuracy_bootstrap_sd": 0.009319980440881268,
+          "bootstrap_samples": 5000,
+          "log_loss": 1.2359532850865451
         },
         "stays": {
           "forecasts": 2202,
           "correct": 1722,
           "accuracy": 0.782016348773842,
-          "log_loss": 0.5994767047519924
+          "accuracy_ci": [
+            0.7639018115011839,
+            0.8002768009710984
+          ],
+          "accuracy_bootstrap_sd": 0.009351529295704474,
+          "bootstrap_samples": 5000,
+          "log_loss": 0.5994767106485448
         },
         "intervals": {
           "08:00": {
             "forecasts": 730,
             "correct": 451,
             "accuracy": 0.6178082191780822,
-            "log_loss": 1.009261014955501
+            "accuracy_ci": [
+              0.5821917808219178,
+              0.6534246575342466
+            ],
+            "accuracy_bootstrap_sd": 0.018124982824301465,
+            "bootstrap_samples": 5000,
+            "log_loss": 1.0092609901950784
           },
           "11:00": {
             "forecasts": 730,
             "correct": 659,
             "accuracy": 0.9027397260273973,
-            "log_loss": 0.2983592271348318
+            "accuracy_ci": [
+              0.8808219178082192,
+              0.9232876712328767
+            ],
+            "accuracy_bootstrap_sd": 0.011012259660476703,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.29835923236181994
           },
           "14:00": {
             "forecasts": 730,
             "correct": 468,
             "accuracy": 0.6410958904109589,
-            "log_loss": 0.7989490808447032
+            "accuracy_ci": [
+              0.6068493150684932,
+              0.6753424657534246
+            ],
+            "accuracy_bootstrap_sd": 0.017581443259343316,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.7989490683796522
           },
           "17:00": {
             "forecasts": 730,
             "correct": 352,
             "accuracy": 0.4821917808219178,
-            "log_loss": 1.3676729664206504
+            "accuracy_ci": [
+              0.4465753424657534,
+              0.5191780821917809
+            ],
+            "accuracy_bootstrap_sd": 0.01845183931352894,
+            "bootstrap_samples": 5000,
+            "log_loss": 1.3676729459468633
           },
           "20:00": {
             "forecasts": 730,
             "correct": 453,
             "accuracy": 0.6205479452054794,
-            "log_loss": 1.0541878413244412
+            "accuracy_ci": [
+              0.584931506849315,
+              0.6547945205479452
+            ],
+            "accuracy_bootstrap_sd": 0.01783293385345625,
+            "bootstrap_samples": 5000,
+            "log_loss": 1.0541878349076845
           },
           "23:00": {
             "forecasts": 730,
             "correct": 486,
             "accuracy": 0.6657534246575343,
-            "log_loss": 0.9233673150529126
+            "accuracy_ci": [
+              0.6315068493150685,
+              0.7
+            ],
+            "accuracy_bootstrap_sd": 0.017549975063223446,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.923367301953139
           },
           "02:00": {
             "forecasts": 730,
             "correct": 413,
             "accuracy": 0.5657534246575342,
-            "log_loss": 1.2799832892611902
+            "accuracy_ci": [
+              0.5301369863013699,
+              0.6013698630136987
+            ],
+            "accuracy_bootstrap_sd": 0.0182639852144795,
+            "bootstrap_samples": 5000,
+            "log_loss": 1.2799832699266784
           }
         }
       }
@@ -138,23 +270,47 @@
       "label": "Shallow_baseline",
       "checkpoint": "Shallow_baseline/checkpoints/catboost_raw.cbm",
       "sha256": "30fa7b882c838717f15b4c1fc0a741b4e2e19e0eaf15b8dd339c7658da733415",
+      "accuracy_uncertainty": {
+        "unit": "day",
+        "samples": 5000,
+        "seed": 7,
+        "confidence": 0.95
+      },
       "val": {
         "overall": {
           "forecasts": 7665,
           "correct": 5026,
           "accuracy": 0.6557077625570776,
+          "accuracy_ci": [
+            0.6448793215916504,
+            0.6662752772341813
+          ],
+          "accuracy_bootstrap_sd": 0.0055124188353124996,
+          "bootstrap_samples": 5000,
           "log_loss": 0.8351953086775762
         },
         "changes": {
           "forecasts": 4372,
           "correct": 2396,
           "accuracy": 0.5480329368709973,
+          "accuracy_ci": [
+            0.5330764635831037,
+            0.5631068511172859
+          ],
+          "accuracy_bootstrap_sd": 0.007672918122240493,
+          "bootstrap_samples": 5000,
           "log_loss": 1.0883888440220075
         },
         "stays": {
           "forecasts": 3293,
           "correct": 2630,
           "accuracy": 0.7986638323716976,
+          "accuracy_ci": [
+            0.7850322055920623,
+            0.8120747714018287
+          ],
+          "accuracy_bootstrap_sd": 0.006953775905151074,
+          "bootstrap_samples": 5000,
           "log_loss": 0.4990391785452186
         },
         "intervals": {
@@ -162,42 +318,84 @@
             "forecasts": 1095,
             "correct": 693,
             "accuracy": 0.6328767123287671,
+            "accuracy_ci": [
+              0.6045662100456621,
+              0.6621004566210046
+            ],
+            "accuracy_bootstrap_sd": 0.014686190060122265,
+            "bootstrap_samples": 5000,
             "log_loss": 0.9342436522300999
           },
           "11:00": {
             "forecasts": 1095,
             "correct": 956,
             "accuracy": 0.8730593607305936,
+            "accuracy_ci": [
+              0.852054794520548,
+              0.8922374429223744
+            ],
+            "accuracy_bootstrap_sd": 0.010077681578205584,
+            "bootstrap_samples": 5000,
             "log_loss": 0.36840935199261665
           },
           "14:00": {
             "forecasts": 1095,
             "correct": 734,
             "accuracy": 0.6703196347031963,
+            "accuracy_ci": [
+              0.6428995433789955,
+              0.6977168949771689
+            ],
+            "accuracy_bootstrap_sd": 0.014297137028527144,
+            "bootstrap_samples": 5000,
             "log_loss": 0.7692892638664873
           },
           "17:00": {
             "forecasts": 1095,
             "correct": 523,
             "accuracy": 0.4776255707762557,
+            "accuracy_ci": [
+              0.4484018264840183,
+              0.5077625570776255
+            ],
+            "accuracy_bootstrap_sd": 0.01509520953060511,
+            "bootstrap_samples": 5000,
             "log_loss": 1.2946669520685397
           },
           "20:00": {
             "forecasts": 1095,
             "correct": 675,
             "accuracy": 0.6164383561643836,
+            "accuracy_ci": [
+              0.5881278538812785,
+              0.645662100456621
+            ],
+            "accuracy_bootstrap_sd": 0.01484074059537759,
+            "bootstrap_samples": 5000,
             "log_loss": 0.882563063635923
           },
           "23:00": {
             "forecasts": 1095,
             "correct": 752,
             "accuracy": 0.6867579908675799,
+            "accuracy_ci": [
+              0.6593607305936073,
+              0.7141552511415525
+            ],
+            "accuracy_bootstrap_sd": 0.014038823553998613,
+            "bootstrap_samples": 5000,
             "log_loss": 0.7892011455704414
           },
           "02:00": {
             "forecasts": 1095,
             "correct": 693,
             "accuracy": 0.6328767123287671,
+            "accuracy_ci": [
+              0.6045662100456621,
+              0.6602739726027397
+            ],
+            "accuracy_bootstrap_sd": 0.014645011972612481,
+            "bootstrap_samples": 5000,
             "log_loss": 0.8079937313789255
           }
         }
@@ -207,18 +405,36 @@
           "forecasts": 5110,
           "correct": 3363,
           "accuracy": 0.6581213307240704,
+          "accuracy_ci": [
+            0.6452005870841487,
+            0.6714285714285714
+          ],
+          "accuracy_bootstrap_sd": 0.006758231408364352,
+          "bootstrap_samples": 5000,
           "log_loss": 0.8474859294507798
         },
         "changes": {
           "forecasts": 2908,
           "correct": 1565,
           "accuracy": 0.5381705639614855,
+          "accuracy_ci": [
+            0.5196033115015783,
+            0.5571683578019946
+          ],
+          "accuracy_bootstrap_sd": 0.00958873557188543,
+          "bootstrap_samples": 5000,
           "log_loss": 1.10952512873492
         },
         "stays": {
           "forecasts": 2202,
           "correct": 1798,
           "accuracy": 0.8165304268846503,
+          "accuracy_ci": [
+            0.800816625722114,
+            0.8321870701513068
+          ],
+          "accuracy_bootstrap_sd": 0.008040377940578523,
+          "bootstrap_samples": 5000,
           "log_loss": 0.5014323456550126
         },
         "intervals": {
@@ -226,42 +442,84 @@
             "forecasts": 730,
             "correct": 452,
             "accuracy": 0.6191780821917808,
+            "accuracy_ci": [
+              0.5835616438356165,
+              0.6534589041095886
+            ],
+            "accuracy_bootstrap_sd": 0.017953539585549367,
+            "bootstrap_samples": 5000,
             "log_loss": 0.9887728983616055
           },
           "11:00": {
             "forecasts": 730,
             "correct": 656,
             "accuracy": 0.8986301369863013,
+            "accuracy_ci": [
+              0.8753424657534247,
+              0.9205479452054794
+            ],
+            "accuracy_bootstrap_sd": 0.011177092532911043,
+            "bootstrap_samples": 5000,
             "log_loss": 0.3194355288602046
           },
           "14:00": {
             "forecasts": 730,
             "correct": 480,
             "accuracy": 0.6575342465753424,
+            "accuracy_ci": [
+              0.6232876712328768,
+              0.6917808219178082
+            ],
+            "accuracy_bootstrap_sd": 0.017547447124182675,
+            "bootstrap_samples": 5000,
             "log_loss": 0.7807006437962207
           },
           "17:00": {
             "forecasts": 730,
             "correct": 354,
             "accuracy": 0.4849315068493151,
+            "accuracy_ci": [
+              0.44794520547945205,
+              0.5219178082191781
+            ],
+            "accuracy_bootstrap_sd": 0.018911202690907816,
+            "bootstrap_samples": 5000,
             "log_loss": 1.3218807421243899
           },
           "20:00": {
             "forecasts": 730,
             "correct": 458,
             "accuracy": 0.6273972602739726,
+            "accuracy_ci": [
+              0.5931164383561645,
+              0.6616438356164384
+            ],
+            "accuracy_bootstrap_sd": 0.01768488357109129,
+            "bootstrap_samples": 5000,
             "log_loss": 0.902123875892063
           },
           "23:00": {
             "forecasts": 730,
             "correct": 484,
             "accuracy": 0.663013698630137,
+            "accuracy_ci": [
+              0.6287671232876713,
+              0.6972602739726027
+            ],
+            "accuracy_bootstrap_sd": 0.01764000450157865,
+            "bootstrap_samples": 5000,
             "log_loss": 0.8173555794615913
           },
           "02:00": {
             "forecasts": 730,
             "correct": 479,
             "accuracy": 0.6561643835616439,
+            "accuracy_ci": [
+              0.6219178082191781,
+              0.6904109589041096
+            ],
+            "accuracy_bootstrap_sd": 0.01732567385002539,
+            "bootstrap_samples": 5000,
             "log_loss": 0.8021322376593838
           }
         }
@@ -271,67 +529,133 @@
       "label": "GRU_model",
       "checkpoint": "GRU_model/checkpoints/gru.pt",
       "sha256": "01bebaf784fd6f8385ca8da6678b43c9eea399585a565238f6c9290153deb359",
+      "accuracy_uncertainty": {
+        "unit": "day",
+        "samples": 5000,
+        "seed": 7,
+        "confidence": 0.95
+      },
       "val": {
         "overall": {
           "forecasts": 7665,
           "correct": 4925,
           "accuracy": 0.6425309849967384,
-          "log_loss": 0.8593434412869827
+          "accuracy_ci": [
+            0.631180691454664,
+            0.6536203522504892
+          ],
+          "accuracy_bootstrap_sd": 0.005685581469451566,
+          "bootstrap_samples": 5000,
+          "log_loss": 0.859343432432523
         },
         "changes": {
           "forecasts": 4372,
           "correct": 2374,
           "accuracy": 0.5430009149130832,
-          "log_loss": 1.0911601953000114
+          "accuracy_ci": [
+            0.527439602399525,
+            0.5586287297951705
+          ],
+          "accuracy_bootstrap_sd": 0.00799994487064675,
+          "bootstrap_samples": 5000,
+          "log_loss": 1.0911602055539324
         },
         "stays": {
           "forecasts": 3293,
           "correct": 2551,
           "accuracy": 0.7746735499544488,
-          "log_loss": 0.5515685100555946
+          "accuracy_ci": [
+            0.7587578633526114,
+            0.7900356143793125
+          ],
+          "accuracy_bootstrap_sd": 0.00797056837005605,
+          "bootstrap_samples": 5000,
+          "log_loss": 0.5515684758316112
         },
         "intervals": {
           "08:00": {
             "forecasts": 1095,
             "correct": 701,
             "accuracy": 0.6401826484018265,
-            "log_loss": 0.9270327815590383
+            "accuracy_ci": [
+              0.6118721461187214,
+              0.6684931506849315
+            ],
+            "accuracy_bootstrap_sd": 0.0146369634975429,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.927032765201782
           },
           "11:00": {
             "forecasts": 1095,
             "correct": 951,
             "accuracy": 0.8684931506849315,
-            "log_loss": 0.3605381505236404
+            "accuracy_ci": [
+              0.8474885844748858,
+              0.8876712328767123
+            ],
+            "accuracy_bootstrap_sd": 0.010239658982467129,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.36053814791848876
           },
           "14:00": {
             "forecasts": 1095,
             "correct": 718,
             "accuracy": 0.6557077625570776,
-            "log_loss": 0.7790228671117868
+            "accuracy_ci": [
+              0.6273972602739726,
+              0.6840182648401827
+            ],
+            "accuracy_bootstrap_sd": 0.01425375314137968,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.7790228477640919
           },
           "17:00": {
             "forecasts": 1095,
             "correct": 519,
             "accuracy": 0.473972602739726,
-            "log_loss": 1.3056703635274547
+            "accuracy_ci": [
+              0.44474885844748857,
+              0.5041095890410959
+            ],
+            "accuracy_bootstrap_sd": 0.014928176839387025,
+            "bootstrap_samples": 5000,
+            "log_loss": 1.305670359934846
           },
           "20:00": {
             "forecasts": 1095,
             "correct": 646,
             "accuracy": 0.5899543378995433,
-            "log_loss": 0.9014308490220576
+            "accuracy_ci": [
+              0.5607305936073059,
+              0.6191780821917808
+            ],
+            "accuracy_bootstrap_sd": 0.014697809293014704,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.9014308356582166
           },
           "23:00": {
             "forecasts": 1095,
             "correct": 733,
             "accuracy": 0.6694063926940639,
-            "log_loss": 0.8205500194539218
+            "accuracy_ci": [
+              0.6401826484018265,
+              0.6968264840182644
+            ],
+            "accuracy_bootstrap_sd": 0.014375686274447392,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.8205500175043107
           },
           "02:00": {
             "forecasts": 1095,
             "correct": 657,
             "accuracy": 0.6,
-            "log_loss": 0.9211590578109792
+            "accuracy_ci": [
+              0.5707762557077626,
+              0.628310502283105
+            ],
+            "accuracy_bootstrap_sd": 0.014691247438112837,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.9211590530459246
           }
         }
       },
@@ -340,62 +664,122 @@
           "forecasts": 5110,
           "correct": 3285,
           "accuracy": 0.6428571428571429,
-          "log_loss": 0.8759829061195608
+          "accuracy_ci": [
+            0.6299363992172212,
+            0.6555821917808219
+          ],
+          "accuracy_bootstrap_sd": 0.006700848784359499,
+          "bootstrap_samples": 5000,
+          "log_loss": 0.8759828853756718
         },
         "changes": {
           "forecasts": 2908,
           "correct": 1558,
           "accuracy": 0.5357634112792297,
-          "log_loss": 1.120842179379098
+          "accuracy_ci": [
+            0.5170138310388168,
+            0.554565109842971
+          ],
+          "accuracy_bootstrap_sd": 0.009644423830585728,
+          "bootstrap_samples": 5000,
+          "log_loss": 1.1208421655735539
         },
         "stays": {
           "forecasts": 2202,
           "correct": 1727,
           "accuracy": 0.7842870118074478,
-          "log_loss": 0.5526174353481103
+          "accuracy_ci": [
+            0.7660784279323627,
+            0.8021828103683493
+          ],
+          "accuracy_bootstrap_sd": 0.009151969064710276,
+          "bootstrap_samples": 5000,
+          "log_loss": 0.5526174054413207
         },
         "intervals": {
           "08:00": {
             "forecasts": 730,
             "correct": 424,
             "accuracy": 0.5808219178082191,
-            "log_loss": 1.014841296472778
+            "accuracy_ci": [
+              0.5452054794520548,
+              0.6164383561643836
+            ],
+            "accuracy_bootstrap_sd": 0.018418276116562847,
+            "bootstrap_samples": 5000,
+            "log_loss": 1.014841263486098
           },
           "11:00": {
             "forecasts": 730,
             "correct": 655,
             "accuracy": 0.8972602739726028,
-            "log_loss": 0.3170845055308397
+            "accuracy_ci": [
+              0.8753082191780823,
+              0.9191780821917809
+            ],
+            "accuracy_bootstrap_sd": 0.011308234196052213,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.31708450659994697
           },
           "14:00": {
             "forecasts": 730,
             "correct": 473,
             "accuracy": 0.647945205479452,
-            "log_loss": 0.7703775010492704
+            "accuracy_ci": [
+              0.613664383561644,
+              0.6821917808219178
+            ],
+            "accuracy_bootstrap_sd": 0.017647438979100788,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.7703774805550706
           },
           "17:00": {
             "forecasts": 730,
             "correct": 366,
             "accuracy": 0.5013698630136987,
-            "log_loss": 1.320282580223802
+            "accuracy_ci": [
+              0.4657534246575342,
+              0.5383561643835616
+            ],
+            "accuracy_bootstrap_sd": 0.018731655077596557,
+            "bootstrap_samples": 5000,
+            "log_loss": 1.3202825288250022
           },
           "20:00": {
             "forecasts": 730,
             "correct": 451,
             "accuracy": 0.6178082191780822,
-            "log_loss": 0.9191311847845934
+            "accuracy_ci": [
+              0.5821917808219178,
+              0.6534246575342466
+            ],
+            "accuracy_bootstrap_sd": 0.01797542403146992,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.9191311692870031
           },
           "23:00": {
             "forecasts": 730,
             "correct": 488,
             "accuracy": 0.6684931506849315,
-            "log_loss": 0.8374194862180683
+            "accuracy_ci": [
+              0.6342123287671234,
+              0.7027397260273973
+            ],
+            "accuracy_bootstrap_sd": 0.017578157363625075,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.8374194608025304
           },
           "02:00": {
             "forecasts": 730,
             "correct": 428,
             "accuracy": 0.5863013698630137,
-            "log_loss": 0.9527437885575737
+            "accuracy_ci": [
+              0.5506849315068493,
+              0.6232876712328768
+            ],
+            "accuracy_bootstrap_sd": 0.018126796952522534,
+            "bootstrap_samples": 5000,
+            "log_loss": 0.9527437880740514
           }
         }
       }
@@ -408,43 +792,91 @@
         "overall": {
           "forecasts": 7665,
           "correct": 1791,
-          "accuracy": 0.23365949119373777
+          "accuracy": 0.23365949119373777,
+          "accuracy_ci": [
+            0.22204500978473582,
+            0.24579256360078278
+          ],
+          "accuracy_bootstrap_sd": 0.00603857532066225,
+          "bootstrap_samples": 5000
         },
         "intervals": {
           "08:00": {
             "forecasts": 1095,
             "correct": 446,
-            "accuracy": 0.40730593607305937
+            "accuracy": 0.40730593607305937,
+            "accuracy_ci": [
+              0.3780821917808219,
+              0.4365296803652968
+            ],
+            "accuracy_bootstrap_sd": 0.014959277229443218,
+            "bootstrap_samples": 5000
           },
           "11:00": {
             "forecasts": 1095,
             "correct": 205,
-            "accuracy": 0.1872146118721461
+            "accuracy": 0.1872146118721461,
+            "accuracy_ci": [
+              0.1643835616438356,
+              0.21095890410958903
+            ],
+            "accuracy_bootstrap_sd": 0.011803302203678654,
+            "bootstrap_samples": 5000
           },
           "14:00": {
             "forecasts": 1095,
             "correct": 133,
-            "accuracy": 0.12146118721461187
+            "accuracy": 0.12146118721461187,
+            "accuracy_ci": [
+              0.10319634703196347,
+              0.1415525114155251
+            ],
+            "accuracy_bootstrap_sd": 0.00983039080456882,
+            "bootstrap_samples": 5000
           },
           "17:00": {
             "forecasts": 1095,
             "correct": 193,
-            "accuracy": 0.17625570776255708
+            "accuracy": 0.17625570776255708,
+            "accuracy_ci": [
+              0.154337899543379,
+              0.2
+            ],
+            "accuracy_bootstrap_sd": 0.011610206391322667,
+            "bootstrap_samples": 5000
           },
           "20:00": {
             "forecasts": 1095,
             "correct": 419,
-            "accuracy": 0.382648401826484
+            "accuracy": 0.382648401826484,
+            "accuracy_ci": [
+              0.35342465753424657,
+              0.41187214611872147
+            ],
+            "accuracy_bootstrap_sd": 0.014952091815198194,
+            "bootstrap_samples": 5000
           },
           "23:00": {
             "forecasts": 1095,
             "correct": 161,
-            "accuracy": 0.14703196347031963
+            "accuracy": 0.14703196347031963,
+            "accuracy_ci": [
+              0.12602739726027398,
+              0.1680365296803653
+            ],
+            "accuracy_bootstrap_sd": 0.010765924893777994,
+            "bootstrap_samples": 5000
           },
           "02:00": {
             "forecasts": 1095,
             "correct": 234,
-            "accuracy": 0.2136986301369863
+            "accuracy": 0.2136986301369863,
+            "accuracy_ci": [
+              0.18995433789954339,
+              0.2365296803652968
+            ],
+            "accuracy_bootstrap_sd": 0.012190044071239664,
+            "bootstrap_samples": 5000
           }
         }
       },
@@ -452,43 +884,91 @@
         "overall": {
           "forecasts": 5110,
           "correct": 1181,
-          "accuracy": 0.23111545988258317
+          "accuracy": 0.23111545988258317,
+          "accuracy_ci": [
+            0.2170205479452055,
+            0.24500978473581214
+          ],
+          "accuracy_bootstrap_sd": 0.007119584222994916,
+          "bootstrap_samples": 5000
         },
         "intervals": {
           "08:00": {
             "forecasts": 730,
             "correct": 260,
-            "accuracy": 0.3561643835616438
+            "accuracy": 0.3561643835616438,
+            "accuracy_ci": [
+              0.3219178082191781,
+              0.3917808219178082
+            ],
+            "accuracy_bootstrap_sd": 0.017586749494847856,
+            "bootstrap_samples": 5000
           },
           "11:00": {
             "forecasts": 730,
             "correct": 122,
-            "accuracy": 0.16712328767123288
+            "accuracy": 0.16712328767123288,
+            "accuracy_ci": [
+              0.13972602739726028,
+              0.19452054794520549
+            ],
+            "accuracy_bootstrap_sd": 0.013863234316016099,
+            "bootstrap_samples": 5000
           },
           "14:00": {
             "forecasts": 730,
             "correct": 78,
-            "accuracy": 0.10684931506849316
+            "accuracy": 0.10684931506849316,
+            "accuracy_ci": [
+              0.08493150684931507,
+              0.13013698630136986
+            ],
+            "accuracy_bootstrap_sd": 0.011751021664198882,
+            "bootstrap_samples": 5000
           },
           "17:00": {
             "forecasts": 730,
             "correct": 144,
-            "accuracy": 0.19726027397260273
+            "accuracy": 0.19726027397260273,
+            "accuracy_ci": [
+              0.1684931506849315,
+              0.22602739726027396
+            ],
+            "accuracy_bootstrap_sd": 0.014729020195109754,
+            "bootstrap_samples": 5000
           },
           "20:00": {
             "forecasts": 730,
             "correct": 301,
-            "accuracy": 0.4123287671232877
+            "accuracy": 0.4123287671232877,
+            "accuracy_ci": [
+              0.3767123287671233,
+              0.44794520547945205
+            ],
+            "accuracy_bootstrap_sd": 0.018042887660831595,
+            "bootstrap_samples": 5000
           },
           "23:00": {
             "forecasts": 730,
             "correct": 108,
-            "accuracy": 0.14794520547945206
+            "accuracy": 0.14794520547945206,
+            "accuracy_ci": [
+              0.12191780821917808,
+              0.17397260273972603
+            ],
+            "accuracy_bootstrap_sd": 0.013048923862700595,
+            "bootstrap_samples": 5000
           },
           "02:00": {
             "forecasts": 730,
             "correct": 168,
-            "accuracy": 0.23013698630136986
+            "accuracy": 0.23013698630136986,
+            "accuracy_ci": [
+              0.20136986301369864,
+              0.26164383561643834
+            ],
+            "accuracy_bootstrap_sd": 0.015354981587070412,
+            "bootstrap_samples": 5000
           }
         }
       }
@@ -507,43 +987,91 @@
         "overall": {
           "forecasts": 7665,
           "correct": 3058,
-          "accuracy": 0.3989562948467058
+          "accuracy": 0.3989562948467058,
+          "accuracy_ci": [
+            0.38460534898891063,
+            0.413307240704501
+          ],
+          "accuracy_bootstrap_sd": 0.007265499072291936,
+          "bootstrap_samples": 5000
         },
         "intervals": {
           "08:00": {
             "forecasts": 1095,
             "correct": 427,
-            "accuracy": 0.38995433789954337
+            "accuracy": 0.38995433789954337,
+            "accuracy_ci": [
+              0.36164383561643837,
+              0.4191780821917808
+            ],
+            "accuracy_bootstrap_sd": 0.014835711632282249,
+            "bootstrap_samples": 5000
           },
           "11:00": {
             "forecasts": 1095,
             "correct": 583,
-            "accuracy": 0.5324200913242009
+            "accuracy": 0.5324200913242009,
+            "accuracy_ci": [
+              0.502283105022831,
+              0.5616438356164384
+            ],
+            "accuracy_bootstrap_sd": 0.015166304332935901,
+            "bootstrap_samples": 5000
           },
           "14:00": {
             "forecasts": 1095,
             "correct": 414,
-            "accuracy": 0.3780821917808219
+            "accuracy": 0.3780821917808219,
+            "accuracy_ci": [
+              0.3497716894977169,
+              0.4055022831050225
+            ],
+            "accuracy_bootstrap_sd": 0.014406963770484373,
+            "bootstrap_samples": 5000
           },
           "17:00": {
             "forecasts": 1095,
             "correct": 529,
-            "accuracy": 0.4831050228310502
+            "accuracy": 0.4831050228310502,
+            "accuracy_ci": [
+              0.4529680365296804,
+              0.5132420091324201
+            ],
+            "accuracy_bootstrap_sd": 0.015256297881046425,
+            "bootstrap_samples": 5000
           },
           "20:00": {
             "forecasts": 1095,
             "correct": 419,
-            "accuracy": 0.382648401826484
+            "accuracy": 0.382648401826484,
+            "accuracy_ci": [
+              0.35342465753424657,
+              0.41187214611872147
+            ],
+            "accuracy_bootstrap_sd": 0.014952091815198194,
+            "bootstrap_samples": 5000
           },
           "23:00": {
             "forecasts": 1095,
             "correct": 344,
-            "accuracy": 0.3141552511415525
+            "accuracy": 0.3141552511415525,
+            "accuracy_ci": [
+              0.28584474885844746,
+              0.3415525114155251
+            ],
+            "accuracy_bootstrap_sd": 0.014356431524097758,
+            "bootstrap_samples": 5000
           },
           "02:00": {
             "forecasts": 1095,
             "correct": 342,
-            "accuracy": 0.31232876712328766
+            "accuracy": 0.31232876712328766,
+            "accuracy_ci": [
+              0.28401826484018267,
+              0.33972602739726027
+            ],
+            "accuracy_bootstrap_sd": 0.014332611510174408,
+            "bootstrap_samples": 5000
           }
         }
       },
@@ -551,43 +1079,91 @@
         "overall": {
           "forecasts": 5110,
           "correct": 2098,
-          "accuracy": 0.41056751467710373
+          "accuracy": 0.41056751467710373,
+          "accuracy_ci": [
+            0.39452054794520547,
+            0.42681017612524463
+          ],
+          "accuracy_bootstrap_sd": 0.008258678064985245,
+          "bootstrap_samples": 5000
         },
         "intervals": {
           "08:00": {
             "forecasts": 730,
             "correct": 301,
-            "accuracy": 0.4123287671232877
+            "accuracy": 0.4123287671232877,
+            "accuracy_ci": [
+              0.3767123287671233,
+              0.44794520547945205
+            ],
+            "accuracy_bootstrap_sd": 0.017947303933956205,
+            "bootstrap_samples": 5000
           },
           "11:00": {
             "forecasts": 730,
             "correct": 404,
-            "accuracy": 0.5534246575342465
+            "accuracy": 0.5534246575342465,
+            "accuracy_ci": [
+              0.5164383561643836,
+              0.589041095890411
+            ],
+            "accuracy_bootstrap_sd": 0.018288985344138,
+            "bootstrap_samples": 5000
           },
           "14:00": {
             "forecasts": 730,
             "correct": 294,
-            "accuracy": 0.40273972602739727
+            "accuracy": 0.40273972602739727,
+            "accuracy_ci": [
+              0.36712328767123287,
+              0.4383561643835616
+            ],
+            "accuracy_bootstrap_sd": 0.0181280297517222,
+            "bootstrap_samples": 5000
           },
           "17:00": {
             "forecasts": 730,
             "correct": 355,
-            "accuracy": 0.4863013698630137
+            "accuracy": 0.4863013698630137,
+            "accuracy_ci": [
+              0.4506849315068493,
+              0.5232876712328767
+            ],
+            "accuracy_bootstrap_sd": 0.01862698981994548,
+            "bootstrap_samples": 5000
           },
           "20:00": {
             "forecasts": 730,
             "correct": 301,
-            "accuracy": 0.4123287671232877
+            "accuracy": 0.4123287671232877,
+            "accuracy_ci": [
+              0.3767123287671233,
+              0.44794520547945205
+            ],
+            "accuracy_bootstrap_sd": 0.018042887660831595,
+            "bootstrap_samples": 5000
           },
           "23:00": {
             "forecasts": 730,
             "correct": 222,
-            "accuracy": 0.3041095890410959
+            "accuracy": 0.3041095890410959,
+            "accuracy_ci": [
+              0.2726027397260274,
+              0.336986301369863
+            ],
+            "accuracy_bootstrap_sd": 0.016622394695292034,
+            "bootstrap_samples": 5000
           },
           "02:00": {
             "forecasts": 730,
             "correct": 221,
-            "accuracy": 0.30273972602739724
+            "accuracy": 0.30273972602739724,
+            "accuracy_ci": [
+              0.27123287671232876,
+              0.3356164383561644
+            ],
+            "accuracy_bootstrap_sd": 0.016607268806209316,
+            "bootstrap_samples": 5000
           }
         }
       }
@@ -597,43 +1173,91 @@
         "overall": {
           "forecasts": 7665,
           "correct": 3293,
-          "accuracy": 0.42961513372472276
+          "accuracy": 0.42961513372472276,
+          "accuracy_ci": [
+            0.4200913242009132,
+            0.4391422048271363
+          ],
+          "accuracy_bootstrap_sd": 0.004903395769372602,
+          "bootstrap_samples": 5000
         },
         "intervals": {
           "08:00": {
             "forecasts": 1095,
             "correct": 200,
-            "accuracy": 0.182648401826484
+            "accuracy": 0.182648401826484,
+            "accuracy_ci": [
+              0.1589041095890411,
+              0.2054794520547945
+            ],
+            "accuracy_bootstrap_sd": 0.011767787307952962,
+            "bootstrap_samples": 5000
           },
           "11:00": {
             "forecasts": 1095,
             "correct": 728,
-            "accuracy": 0.6648401826484018
+            "accuracy": 0.6648401826484018,
+            "accuracy_ci": [
+              0.6365296803652968,
+              0.6931506849315069
+            ],
+            "accuracy_bootstrap_sd": 0.014259793258156617,
+            "bootstrap_samples": 5000
           },
           "14:00": {
             "forecasts": 1095,
             "correct": 715,
-            "accuracy": 0.6529680365296804
+            "accuracy": 0.6529680365296804,
+            "accuracy_ci": [
+              0.6246575342465753,
+              0.680365296803653
+            ],
+            "accuracy_bootstrap_sd": 0.01433788414780114,
+            "bootstrap_samples": 5000
           },
           "17:00": {
             "forecasts": 1095,
             "correct": 244,
-            "accuracy": 0.2228310502283105
+            "accuracy": 0.2228310502283105,
+            "accuracy_ci": [
+              0.19908675799086759,
+              0.24840182648401826
+            ],
+            "accuracy_bootstrap_sd": 0.01257675128240644,
+            "bootstrap_samples": 5000
           },
           "20:00": {
             "forecasts": 1095,
             "correct": 349,
-            "accuracy": 0.3187214611872146
+            "accuracy": 0.3187214611872146,
+            "accuracy_ci": [
+              0.291324200913242,
+              0.3461187214611872
+            ],
+            "accuracy_bootstrap_sd": 0.013964489231303352,
+            "bootstrap_samples": 5000
           },
           "23:00": {
             "forecasts": 1095,
             "correct": 430,
-            "accuracy": 0.3926940639269406
+            "accuracy": 0.3926940639269406,
+            "accuracy_ci": [
+              0.363447488584475,
+              0.42191780821917807
+            ],
+            "accuracy_bootstrap_sd": 0.014982514889764586,
+            "bootstrap_samples": 5000
           },
           "02:00": {
             "forecasts": 1095,
             "correct": 627,
-            "accuracy": 0.5726027397260274
+            "accuracy": 0.5726027397260274,
+            "accuracy_ci": [
+              0.54337899543379,
+              0.6009132420091324
+            ],
+            "accuracy_bootstrap_sd": 0.014880036482906256,
+            "bootstrap_samples": 5000
           }
         }
       },
@@ -641,43 +1265,91 @@
         "overall": {
           "forecasts": 5110,
           "correct": 2202,
-          "accuracy": 0.4309197651663405
+          "accuracy": 0.4309197651663405,
+          "accuracy_ci": [
+            0.41956947162426617,
+            0.4420743639921722
+          ],
+          "accuracy_bootstrap_sd": 0.005793424186057207,
+          "bootstrap_samples": 5000
         },
         "intervals": {
           "08:00": {
             "forecasts": 730,
             "correct": 130,
-            "accuracy": 0.1780821917808219
+            "accuracy": 0.1780821917808219,
+            "accuracy_ci": [
+              0.1506849315068493,
+              0.2054794520547945
+            ],
+            "accuracy_bootstrap_sd": 0.014113827299940509,
+            "bootstrap_samples": 5000
           },
           "11:00": {
             "forecasts": 730,
             "correct": 510,
-            "accuracy": 0.6986301369863014
+            "accuracy": 0.6986301369863014,
+            "accuracy_ci": [
+              0.6643835616438356,
+              0.7315068493150685
+            ],
+            "accuracy_bootstrap_sd": 0.016993521597855662,
+            "bootstrap_samples": 5000
           },
           "14:00": {
             "forecasts": 730,
             "correct": 472,
-            "accuracy": 0.6465753424657534
+            "accuracy": 0.6465753424657534,
+            "accuracy_ci": [
+              0.6109589041095891,
+              0.6808219178082192
+            ],
+            "accuracy_bootstrap_sd": 0.01782687228597941,
+            "bootstrap_samples": 5000
           },
           "17:00": {
             "forecasts": 730,
             "correct": 138,
-            "accuracy": 0.18904109589041096
+            "accuracy": 0.18904109589041096,
+            "accuracy_ci": [
+              0.16164383561643836,
+              0.21780821917808219
+            ],
+            "accuracy_bootstrap_sd": 0.014229552665778149,
+            "bootstrap_samples": 5000
           },
           "20:00": {
             "forecasts": 730,
             "correct": 245,
-            "accuracy": 0.3356164383561644
+            "accuracy": 0.3356164383561644,
+            "accuracy_ci": [
+              0.3013698630136986,
+              0.3698630136986301
+            ],
+            "accuracy_bootstrap_sd": 0.01739068626010371,
+            "bootstrap_samples": 5000
           },
           "23:00": {
             "forecasts": 730,
             "correct": 281,
-            "accuracy": 0.38493150684931504
+            "accuracy": 0.38493150684931504,
+            "accuracy_ci": [
+              0.3506849315068493,
+              0.4191780821917808
+            ],
+            "accuracy_bootstrap_sd": 0.017539026494668247,
+            "bootstrap_samples": 5000
           },
           "02:00": {
             "forecasts": 730,
             "correct": 426,
-            "accuracy": 0.5835616438356165
+            "accuracy": 0.5835616438356165,
+            "accuracy_ci": [
+              0.5493150684931507,
+              0.6191780821917808
+            ],
+            "accuracy_bootstrap_sd": 0.01779621225558092,
+            "bootstrap_samples": 5000
           }
         }
       }
