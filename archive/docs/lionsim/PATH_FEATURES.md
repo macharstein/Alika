@@ -7,7 +7,7 @@ appearance do not change. L0–L3 still ignore these columns; L4 belongs to S8.3
 
 ## Inputs and causality
 
-[features_path.py](../../lionsim/features_path.py) accepts observed `t_iso`, `x_km`
+[features_path.py](../../../lionsim/features_path.py) accepts observed `t_iso`, `x_km`
 and `y_km`, public entry events, report time and configuration. It does not read
 true coordinates, hidden trip IDs/boundaries, goal states or day-level latents.
 
@@ -103,7 +103,7 @@ Full suite: **224 tests passed in 56.13s**. The targeted feature/resume/oracle
 suite passed 25 tests. Existing settings and simulator/style/report/event/PNG
 modules were compared against the completed S8.1 commit and are unchanged.
 
-The [feature tests](../../tests/test_features_path.py) check known straight, bent,
+The [feature tests](../../../tests/test_features_path.py) check known straight, bent,
 closed and stationary geometry; trailing smoothing; report-time boundaries;
 future-coordinate/event mutation and truncation; true/hidden/latent independence;
 observable departure/completion; three-hour selection; invalid settings; and

@@ -24,7 +24,7 @@ The proposed softmax-temperature increase is an experiment to test, not an appli
 
 The finite-sample Laplace floor is **0.076227 nats**. The oracle knows latent drives and commitments unavailable to observable-history models; low oracle loss does not mean an event-only predictor can attain it. The 100-day oracle and 500-day baseline tables below are different evaluations and must not be compared across sample sizes.
 
-[Oracle Markdown](../../outputs/phase2_s6_oracle/run_20261102_202029/oracle_report.md) · [Timestamped probabilities and counts](../../outputs/phase2_s6_oracle/run_20261102_202029/oracle_report.json)
+[Oracle Markdown](../../../outputs/phase2_s6_oracle/run_20261102_202029/oracle_report.md) · [Timestamped probabilities and counts](../../../outputs/phase2_s6_oracle/run_20261102_202029/oracle_report.json)
 
 ## 500-day final statistics
 
@@ -89,7 +89,7 @@ Completed five chunks of 100 days: **32 PASS, 8 WARN, 0 FAIL**. All hard day inv
 
 Headline L3 improves on L2 by **7.42%**. Calibration misses remain warnings; thresholds were not relaxed. Sequence uniqueness is sample-size dependent, so its 500-day fraction is not directly interchangeable with the earlier 200-day fraction.
 
-[Full final statistics](../../outputs/phase2_s6_final/run_20261103_085841/stats_report.md) · [JSON](../../outputs/phase2_s6_final/run_20261103_085841/stats_report.json)
+[Full final statistics](../../../outputs/phase2_s6_final/run_20261103_085841/stats_report.md) · [JSON](../../../outputs/phase2_s6_final/run_20261103_085841/stats_report.json)
 
 ## Changed settings and assumptions
 

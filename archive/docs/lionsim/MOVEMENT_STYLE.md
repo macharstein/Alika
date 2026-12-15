@@ -22,7 +22,7 @@ zero-distance trip. IDs start at 1 within each independent day.
 | Den | 1 − energy |
 | Plain, Kopje, Road | 0.2 |
 
-All new coefficients are in `movement_style` in [default_config.json](../../default_config.json):
+All new coefficients are in `movement_style` in [default_config.json](../../../default_config.json):
 
 - Goal attraction: `(1 - movement.heading_persistence) * (0.25 + 2.0 * urgency)`.
 - Turning-noise parameter: `randomness.walk_heading_sd_degrees * (clip(1 + 0.8 * boredom - 0.5 * urgency, 0.5, 2.0) + low_mood_increment)`, where the increment is 0.2 for mood <0.4 and zero otherwise.
@@ -93,7 +93,7 @@ trip, its waypoint progress, cumulative distance and diagnostic rows.
 
 Original S8.1 verification: **212 tests passed in 41.10s** (historical, not calibration acceptance). All previous defaults and the plotting, report and event modules were compared against the v4.5.0 tag and remain unchanged.
 
-[Tests](../../tests/test_movement_style.py) cover urgency mapping, formulas, low mood,
+[Tests](../../../tests/test_movement_style.py) cover urgency mapping, formulas, low mood,
 configuration validation, detour probability and map-edge placement, path-length
 ratio increasing with boredom/decreasing with urgency, speed direction, frozen
 state during traffic waits, interruption, independent waypoint snapshots, exact

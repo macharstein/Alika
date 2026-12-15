@@ -1,0 +1,16 @@
+flowchart TD
+    DB["SQLite reports and public logs"] --> PNG["Visible cumulative route PNGs"]
+    DB --> Logs["Visible public events"]
+    DB --> Clock["Report presence mask and normalized clock"]
+    PNG --> Stack["Threshold and max-pool to 128 × 128<br/>Stack in time order and pad to eight channels"]
+    Logs --> Padded["One-hot fields, event time, and presence<br/>Pad to 64 × 37 and flatten"]
+    Stack --> CNN["Two convolution and pooling blocks<br/>64-value route embedding"]
+    Padded --> MLP["Log MLP<br/>64-value log embedding"]
+    CNN --> Joined["Concatenate 137 values per report"]
+    MLP --> Joined
+    Clock --> Joined
+    Joined --> Steps["Order the visible report vectors within the day"]
+    Steps --> GRU["One forward GRU layer<br/>64 hidden units"]
+    Reset["Zero state at the start of each day"] --> GRU
+    GRU --> Head["Linear classifier at each step"]
+    Head --> Output["Softmax over eight zones"]

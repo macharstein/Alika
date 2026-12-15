@@ -126,7 +126,7 @@ def test_old_version_stats_resume_is_rejected(tmp_path):
 
 def test_historical_sqlite_plan_can_be_read_but_not_generated(monkeypatch):
     from lionsim import sqlite_common as common
-    plan=common.read_plan('data/split_plan.json')
+    plan=common.read_plan('tests/fixtures/v6/split_plan.json')
     assert plan['package_version']=='6.0.0'
     monkeypatch.setattr(common,'git',lambda *args:'')
     with pytest.raises(ValueError,match='package version'):
@@ -135,7 +135,7 @@ def test_historical_sqlite_plan_can_be_read_but_not_generated(monkeypatch):
 
 def test_plan_specific_calibration_seeds_are_forbidden(tmp_path):
     from lionsim.sqlite_common import read_plan
-    plan=read_plan('data/split_plan.json')
+    plan=read_plan('tests/fixtures/v6/split_plan.json')
     plan['forbidden_seeds'].append(6101)
     plan['splits']['train']['seed']=6101
     path=tmp_path/'plan.json'

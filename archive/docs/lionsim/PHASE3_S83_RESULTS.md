@@ -124,7 +124,7 @@ L4 unseen-training-cell fraction: 0.084286. The no-path control also worsens los
 
 All eight original WARN checks remain WARN. This status-comparison guardrail passing does not erase the new walking guardrail failure or the report-7 regression.
 
-[Full statistics JSON](../../outputs/phase3_s83_stats/run_20261103_141337/stats_report.json) · [Human report](../../outputs/phase3_s83_stats/run_20261103_141337/stats_report.md) · [Reference comparison JSON](../../outputs/phase3_s83_stats/run_20261103_141337/baseline_comparison.json) · [Archived accepted checks](phase2_v450_checks.json)
+[Full statistics JSON](../../../outputs/phase3_s83_stats/run_20261103_141337/stats_report.json) · [Human report](../../../outputs/phase3_s83_stats/run_20261103_141337/stats_report.md) · [Reference comparison JSON](../../../outputs/phase3_s83_stats/run_20261103_141337/baseline_comparison.json) · [Archived accepted checks](phase2_v450_checks.json)
 
 ## 100-day matched oracle
 
@@ -154,7 +154,7 @@ Finite-sample Laplace floor: **0.076227 nats**. Both new oracle/L0 >=0.20 guardr
 
 No formerly passing oracle check becomes FAIL. The new oracle guards were absent from the reference and are not counted as status changes.
 
-[Oracle human report](../../outputs/phase3_s83_oracle/run_20261103_141338/oracle_report.md) · [Timestamped probabilities and counts](../../outputs/phase3_s83_oracle/run_20261103_141338/oracle_report.json)
+[Oracle human report](../../../outputs/phase3_s83_oracle/run_20261103_141338/oracle_report.md) · [Timestamped probabilities and counts](../../../outputs/phase3_s83_oracle/run_20261103_141338/oracle_report.json)
 
 ## Reproduce and resume
 

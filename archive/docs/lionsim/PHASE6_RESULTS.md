@@ -29,9 +29,9 @@ count is40 PASS,10 WARN,1 FAIL. These should not be confused with the33 declared
 phase-six checks below. All candidate knobs are suggestions only and were not applied.
 
 Outputs:
-- [Measurement statistics](../../outputs/phase6_stats/run_20261104_212135/stats_report.md)
-- [Declared comparison JSON](../../outputs/phase6_stats/run_20261104_212135/phase6_report.json)
-- [Oracle report](../../outputs/phase6_oracle/run_20261104_212226/oracle_report.md)
+- [Measurement statistics](../../../outputs/phase6_stats/run_20261104_212135/stats_report.md)
+- [Declared comparison JSON](../../../outputs/phase6_stats/run_20261104_212135/phase6_report.json)
+- [Oracle report](../../../outputs/phase6_oracle/run_20261104_212226/oracle_report.md)
 
 ---
 

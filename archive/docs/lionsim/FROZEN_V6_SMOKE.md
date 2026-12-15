@@ -19,9 +19,9 @@ disjoint day splits, file checksums and successful event validation on all20 day
 The exact split plan was written before simulation and precedes every day checkpoint.
 No images or cumulative paths in report JSON were generated.
 
-Results: [verification report](../../outputs/frozen_v6_smoke_9999/verification_report.json),
-[export manifest](../../outputs/frozen_v6_smoke_9999/export/export_manifest.json),
-[resolved plan](../../outputs/frozen_v6_smoke_9999/resolved_plan.json),
+Results: [verification report](../../../outputs/frozen_v6_smoke_9999/verification_report.json),
+[export manifest](../../../outputs/frozen_v6_smoke_9999/export/export_manifest.json),
+[resolved plan](../../../outputs/frozen_v6_smoke_9999/resolved_plan.json),
 [provenance/checksums](frozen_v6_smoke_result.json).
 
 No main(seed7001) or robustness(seed8002) generation was run. Main N remains

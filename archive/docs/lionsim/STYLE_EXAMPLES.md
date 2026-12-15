@@ -27,9 +27,9 @@ The white paths use causal trailing five-minute averages of **observed GPS**, on
 
 Rendered eight cumulative report paths plus one contact sheet per day, **27 PNGs total**, using package 5.2.0 and seed 42:
 
-- [Day 1 contact sheet](../../outputs/phase3_s84_images/run_20261103_212040/days/day_0001/images/2026-01-01_day0001_contact_sheet.png)
-- [Day 2 contact sheet](../../outputs/phase3_s84_images/run_20261103_212040/days/day_0002/images/2026-01-02_day0002_contact_sheet.png)
-- [Day 3 contact sheet](../../outputs/phase3_s84_images/run_20261103_212040/days/day_0003/images/2026-01-03_day0003_contact_sheet.png)
+- [Day 1 contact sheet](../../../outputs/phase3_s84_images/run_20261103_212040/days/day_0001/images/2026-01-01_day0001_contact_sheet.png)
+- [Day 2 contact sheet](../../../outputs/phase3_s84_images/run_20261103_212040/days/day_0002/images/2026-01-02_day0002_contact_sheet.png)
+- [Day 3 contact sheet](../../../outputs/phase3_s84_images/run_20261103_212040/days/day_0003/images/2026-01-03_day0003_contact_sheet.png)
 
 Each contact sheet reads left-to-right, then top-to-bottom: 08:00, 11:00, 14:00, 17:00, 20:00, 23:00, next-day 02:00 and 05:00. Times appear in individual report filenames, never inside the images. Report PNGs are 1000×1000; contact sheets are 2000×4000. The run is in the ignored outputs directory, with its manifest and resumable checkpoints. No per-minute files were saved.
 

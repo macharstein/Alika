@@ -12,7 +12,6 @@ import torch
 
 from GRU_model import helpers as gru
 from SimpleCNN import helpers as cnn
-from lionsim.sqlite_common import SCHEMA
 from tools.compare_forecasts import match_results
 
 
@@ -25,10 +24,10 @@ def cpu_threads():
 
 
 @pytest.fixture
-def database(tmp_path):
+def database(tmp_path, forecast_schema):
     path = tmp_path / 'train.db'
     with closing(sqlite3.connect(path)) as connection, connection:
-        connection.executescript(SCHEMA)
+        connection.executescript(forecast_schema)
         for day in (1, 2):
             reports = pd.date_range(f'2026-01-0{day} 08:00', periods=8, freq='3h')
             for index, timestamp in enumerate(reports, start=1):
@@ -70,6 +69,9 @@ def test_encoder_parity_and_day_state(database):
         changed_earlier = gru._forward(model, [altered])
     assert scores.shape == (2, 7, 8)
     torch.testing.assert_close(scores[0], first_alone[0], atol=1e-6, rtol=1e-6)
+    with torch.no_grad():
+        second_alone = gru._forward(model, sequences[1:])
+    torch.testing.assert_close(scores[1], second_alone[0], atol=1e-6, rtol=1e-6)
     assert not torch.allclose(changed_earlier[0, 1], first_alone[0, 1])
 
 

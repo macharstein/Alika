@@ -16,7 +16,7 @@ from lionsim.sqlite_common import (COLUMNS, assert_schema, db_path, digest,
 
 @pytest.fixture
 def plan(tmp_path):
-    value = read_plan('data/check_plans/smoke.json')
+    value = read_plan('tests/fixtures/v6/smoke.json')
     value['package_version'] = __version__
     value['config_hash'] = digest(load_config().to_dict())
     starts = ['2026-01-01','2026-01-03','2026-01-05']
@@ -141,7 +141,7 @@ def test_tag_source_and_hash_guards(tmp_path):
         subprocess.run(['git','-C',str(root),*args],check=True,capture_output=True)
     run('init'); run('config','user.email','test@example.invalid'); run('config','user.name','Test')
     run('add','.'); run('commit','-m','frozen')
-    p=read_plan('data/check_plans/smoke.json')
+    p=read_plan('tests/fixtures/v6/smoke.json')
     p['package_version']=__version__
     p['config_hash']=digest(load_config().to_dict())
     p['default_config_sha256']=hashlib.sha256((root/'default_config.json').read_bytes()).hexdigest()

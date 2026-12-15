@@ -8,8 +8,8 @@ completed using four workers, five 100-day chunks with `--resume`, stats-only,
 400 training/100 test days each, exactly matching L0–L4.
 
 Run: `outputs/phase4_l5/run_20261104_093129`. Original artifacts:
-[l5_report.md](../../outputs/phase4_l5/run_20261104_093129/l5_report.md) and
-[l5_report.json](../../outputs/phase4_l5/run_20261104_093129/l5_report.json).
+[l5_report.md](../../../outputs/phase4_l5/run_20261104_093129/l5_report.md) and
+[l5_report.json](../../../outputs/phase4_l5/run_20261104_093129/l5_report.json).
 Reproduction and assumptions: [L5 analysis](L5_ANALYSIS.md).
 
 **Interpretation:** the heading cue beats its shuffle control, but the specified

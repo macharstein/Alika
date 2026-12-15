@@ -19,7 +19,7 @@ def png(size=500):
 
 @pytest.fixture
 def saved(tmp_path):
-    p=read_plan('data/check_plans/smoke.json'); p['image_size']=500
+    p=read_plan('tests/fixtures/v6/smoke.json'); p['image_size']=500
     for i,(name,part) in enumerate(p['splits'].items()):
         d=f'2026-01-0{i+1}'
         part.update(days=1,start_date=d,end_date=d,database=f'{name}/lion.db')

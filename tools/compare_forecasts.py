@@ -4,13 +4,16 @@ import argparse
 from contextlib import closing
 import hashlib
 import json
+import subprocess
+import sys
 
 import numpy as np
 import pandas as pd
 
 from tools.forecast_data import (
-    ENTRY_EVENTS, ROOT, TEST_PATH, VAL_PATH, ZONES, atomic_output, read_only,
+    ENTRY_EVENTS, ROOT, TEST_PATH, TRAIN_PATH, VAL_PATH, ZONES, atomic_output, read_only,
 )
+from tools.verify_release import verify_release
 
 
 DOCS = ROOT / 'docs/models'
@@ -90,8 +93,8 @@ def match_results(measurements, database):
         raise ValueError('Predictions include an unknown zone')
     if not paired['correct'].eq(paired['predicted_zone'].eq(paired['target_zone'])).all():
         raise ValueError('Predictions contain incorrect scoring flags')
-    if not np.isfinite(paired['loss']).all():
-        raise ValueError('Predictions contain non-finite log loss')
+    if not np.isfinite(paired['loss']).all() or paired.loss.lt(0).any():
+        raise ValueError('Predictions contain invalid log loss')
     return paired
 
 
@@ -111,8 +114,11 @@ def evaluate(name, device):
         rows = match_results(score(name, split, device), path)
         with atomic_output(OUTPUTS / f'{name}_{split}.csv') as temporary:
             rows.to_csv(temporary, index=False)
+        changed = rows.target_zone != rows.current_zone
         entry[split] = {
             'overall': summarize(rows),
+            'changes': summarize(rows[changed]),
+            'stays': summarize(rows[~changed]),
             'intervals': {start: summarize(rows[rows['checkpoint'] == start]) for start in INTERVALS},
         }
         overall = entry[split]['overall']
@@ -124,20 +130,57 @@ def evaluate(name, device):
     write_json(OUTPUTS / f'{name}.json', entry)
 
 
+def reference_scores():
+    """Choose majority zones on training labels and freeze them for both splits."""
+    def counts(rows):
+        return pd.crosstab(rows.checkpoint, rows.target_zone).reindex(
+            index=INTERVALS, columns=ZONES, fill_value=0)
+
+    def accuracy(correct):
+        return dict(forecasts=len(correct), correct=int(correct.sum()), accuracy=float(correct.mean()))
+
+    training = counts(expected_rows(TRAIN_PATH))
+    majority = training.sum().idxmax()
+    by_time = training.idxmax(axis=1)
+    rules = {'global': {'predicted_zone': majority},
+             'time_only': {'predicted_zones': by_time.to_dict()}, 'persistence': {}}
+    distributions = {}
+    for split, path in SPLITS.items():
+        rows = expected_rows(path)
+        distributions[split] = counts(rows).to_dict(orient='index')
+        predictions = {'global': majority, 'time_only': rows.checkpoint.map(by_time),
+                       'persistence': rows.current_zone}
+        for name, prediction in predictions.items():
+            correct = rows.target_zone.eq(prediction)
+            rules[name][split] = dict(
+                overall=accuracy(correct),
+                intervals={start: accuracy(correct[rows.checkpoint == start]) for start in INTERVALS})
+    return dict(baselines=rules, zone_counts=distributions)
+
+
 def collect():
     """Publish scores only when they correspond to the current checkpoint."""
     metrics_path = DOCS / 'forecast_metrics.json'
     previous = json.loads(metrics_path.read_text())['models'] if metrics_path.exists() else {}
     entries = {}
     for name in MODELS:
-        if not (ROOT / MODELS[name][1]).is_file():
-            continue
         identity = checkpoint_identity(name)
         fresh = OUTPUTS / f'{name}.json'
-        entry = json.loads(fresh.read_text()) if fresh.exists() else previous.get(name, {})
-        if entry.get('sha256') == identity['sha256']:
-            entries[name] = {**entry, **identity}
-    write_json(metrics_path, {'dataset': 'data_2 v6.1', 'models': entries})
+        entry = json.loads(fresh.read_text()) if fresh.exists() else {}
+        if entry.get('sha256') != identity['sha256']:
+            entry = previous.get(name, {})
+        if entry.get('sha256') != identity['sha256']:
+            raise ValueError(f'Run --evaluate {name} for the current checkpoint before collecting')
+        for split, days in [('val', 1095), ('test', 730)]:
+            results = entry[split]
+            intervals = results['intervals']
+            if (results['overall']['forecasts'] != days * len(INTERVALS)
+                    or set(intervals) != set(INTERVALS)
+                    or any(row['forecasts'] != days for row in intervals.values())
+                    or sum(row['correct'] for row in intervals.values()) != results['overall']['correct']):
+                raise ValueError(f'Incomplete or inconsistent results for {name} on {split}')
+        entries[name] = {**entry, **identity}
+    write_json(metrics_path, {'dataset': 'data_2 v6.1', 'models': entries, **reference_scores()})
     return entries
 
 
@@ -153,6 +196,15 @@ def update_report(entries):
             else:
                 values.extend(('Pending', 'Pending'))
         lines.append('| ' + ' | '.join([label, *values]) + ' |')
+    metrics = json.loads((DOCS / 'forecast_metrics.json').read_text())
+    lines.extend(['', '### Reference strategies', '',
+                  '| Rule | Validation accuracy | Test accuracy |',
+                  '| --- | ---: | ---: |'])
+    for name, title in [('global', 'Overall majority'), ('time_only', 'Majority by interval'),
+                        ('persistence', 'Persistence')]:
+        rule = metrics['baselines'][name]
+        lines.append(f"| {title} | {rule['val']['overall']['accuracy']:.2%} | "
+                     f"{rule['test']['overall']['accuracy']:.2%} |")
     path = DOCS / 'MODEL_REPORT.md'
     before, remainder = path.read_text().split(START_MARKER, 1)
     _, after = remainder.split(END_MARKER, 1)
@@ -166,26 +218,91 @@ def render(entries):
     import matplotlib.pyplot as plt
     from matplotlib.ticker import PercentFormatter
 
-    figure, axes = plt.subplots(2, 1, figsize=(10, 6), sharex=True, layout='constrained')
-    styles = {'simplecnn': '#775aa5', 'catboost': '#238579', 'gru': '#266391'}
-    for name, entry in entries.items():
-        intervals = entry['val']['intervals']
-        for axis, key in zip(axes, ('log_loss', 'accuracy')):
-            axis.plot(INTERVALS, [intervals[start][key] for start in INTERVALS],
-                      color=styles[name], label=entry['label'], marker='o')
-    axes[0].set_ylabel('Validation log loss')
-    axes[1].set_ylabel('Validation accuracy')
-    axes[1].yaxis.set_major_formatter(PercentFormatter(1))
-    axes[1].set_xticks(range(len(INTERVALS)),
-                       [f'{start} → {end}' for start, end in zip(INTERVALS, TARGET_CLOCKS)])
-    axes[1].set_xlabel('Forecast interval')
-    for axis in axes:
-        axis.grid(axis='y', alpha=.3)
-    if entries:
-        axes[0].legend()
-    with atomic_output(DOCS / 'forecast_comparison.png') as temporary:
-        figure.savefig(temporary, dpi=160)
-    plt.close(figure)
+    metrics = json.loads((DOCS / 'forecast_metrics.json').read_text())
+    models = {'catboost': ('CatBoost', '#087967'), 'gru': ('GRU', '#2464a1'),
+              'simplecnn': ('SimpleCNN', '#7954a6')}
+    rules = {'global': ('Overall majority', '#aa5520'),
+             'time_only': ('Majority by interval', '#283747'),
+             'persistence': ('Persistence', '#ba365e')}
+    scores = {**entries, **metrics['baselines']}
+    styles = {name: style for name, style in {**models, **rules}.items() if name in scores}
+    plt.rcParams.update({'font.size': 11, 'text.color': '#203449',
+                         'xtick.color': '#344b60', 'ytick.color': '#344b60'})
+
+    def save(fig, filename):
+        with atomic_output(DOCS / filename) as temporary:
+            fig.savefig(temporary, dpi=170, facecolor='white')
+        plt.close(fig)
+
+    def format_axis(axis, title):
+        axis.set_title(title, loc='left', fontsize=15, fontweight='bold', pad=16)
+        axis.set_axisbelow(True)
+        axis.grid(axis='y', color='#dce4ec')
+        axis.spines[:].set_visible(False)
+        axis.tick_params(length=0, pad=7)
+
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5), layout='constrained',
+                             gridspec_kw={'width_ratios': [1.8, 1]})
+    for axis, key, title in zip(axes, ('accuracy', 'log_loss'),
+                                 ('Top-1 accuracy · higher is better', 'Log loss · lower is better')):
+        names = [name for name in styles if key == 'accuracy' or name in models]
+        x = np.arange(len(names))
+        for split, offset, color in [('val', -.19, '#8eb8d8'), ('test', .19, '#194d75')]:
+            values = [scores[name][split]['overall'][key] for name in names]
+            bars = axis.bar(x + offset, values, .36, color=color,
+                            label='Validation' if split == 'val' else 'Test')
+            labels = [f'{v:.1%}' if key == 'accuracy' else f'{v:.3f}' for v in values]
+            axis.bar_label(bars, labels=labels, fontsize=9, padding=4)
+        short = {'global': 'Overall\nmajority', 'time_only': 'Majority\nby interval'}
+        axis.set_xticks(x, [short.get(name, styles[name][0]) for name in names])
+        if key == 'accuracy':
+            axis.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+            axis.set_ylim(0, .85)
+            axis.legend(ncol=2, frameon=False, loc='upper left')
+        else:
+            axis.margins(y=.16)
+        format_axis(axis, title)
+    save(fig, 'forecast_comparison.png')
+
+    for split, label in [('val', 'Validation'), ('test', 'Test')]:
+        fig, axis = plt.subplots(figsize=(14, 5.6), layout='constrained')
+        x = np.arange(len(INTERVALS))
+        for index, (name, (title, color)) in enumerate(styles.items()):
+            intervals = scores[name][split]['intervals']
+            values = [intervals[start]['accuracy'] for start in INTERVALS]
+            if name in models:
+                bars = axis.bar(x + (index - 1) * .23, values, .215, color=color, label=title)
+                axis.bar_label(bars, labels=[f'{v:.1%}' for v in values], padding=4, fontsize=9,
+                               bbox=dict(facecolor='white', edgecolor='none', pad=.5), zorder=5)
+            else:
+                marker, line = {'global': ('s', ':'), 'time_only': ('o', '--'),
+                                'persistence': ('D', '-.')}[name]
+                axis.plot(x, values, marker=marker, linestyle=line, color=color, label=title,
+                          linewidth=1.8, markersize=6, markeredgecolor='white', drawstyle='steps-mid')
+        axis.set_xticks(x, [f'{a} → {b}' for a, b in zip(INTERVALS, TARGET_CLOCKS)])
+        axis.set_ylim(0, 1)
+        axis.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+        axis.legend(ncol=6, loc='lower left', bbox_to_anchor=(0, 1), frameon=False)
+        format_axis(axis, '')
+        fig.suptitle(f'{label} accuracy by forecast interval', x=.015, ha='left',
+                     fontsize=18, fontweight='bold')
+        save(fig, f'forecast_accuracy_{split}.png')
+
+    counts = pd.DataFrame.from_dict(metrics['zone_counts']['val'], orient='index')
+    counts = counts.reindex(index=INTERVALS, columns=ZONES)
+    shares = counts.div(counts.sum(axis=1), axis=0).to_numpy().T
+    fig, axis = plt.subplots(figsize=(10, 5), layout='constrained')
+    axis.imshow(shares, cmap='Blues', vmin=0, aspect='auto')
+    for (row, column), share in np.ndenumerate(shares):
+        axis.text(column, row, f'{share:.1%}' if share else '–', ha='center', va='center',
+                  color='white' if share > .55 * shares.max() else '#203449')
+    axis.set_xticks(range(len(TARGET_CLOCKS)), TARGET_CLOCKS)
+    axis.set_yticks(range(len(ZONES)), ZONES)
+    axis.spines[:].set_visible(False)
+    axis.tick_params(length=0, pad=7)
+    axis.set_title('Validation targets by report time', loc='left', pad=16,
+                   fontsize=16, fontweight='bold')
+    save(fig, 'forecast_zone_distribution.png')
 
 
 def main():
@@ -196,7 +313,14 @@ def main():
     parser.add_argument('--collect', action='store_true',
                         help='Update the report and figure from available scores')
     args = parser.parse_args()
-    for name in dict.fromkeys(args.evaluate or []):
+    verify_release()
+    names = list(dict.fromkeys(args.evaluate or []))
+    if 'catboost' in names and len(names) > 1:
+        # Isolate the native OpenMP runtimes loaded by CatBoost and PyTorch.
+        subprocess.run([sys.executable, '-m', 'tools.compare_forecasts', '--evaluate', 'catboost'],
+                       cwd=ROOT, check=True)
+        names.remove('catboost')
+    for name in names:
         evaluate(name, args.device)
     if args.collect or not args.evaluate:
         entries = collect()

@@ -9,7 +9,7 @@ python -m pytest -q
 python -m lionsim.run --stats-only --stats-days 200 --seed 42
 ```
 
-[Full statistics](../../outputs/phase2_s5_verified/run_20261102_200914/stats_report.md) and [JSON details](../../outputs/phase2_s5_verified/run_20261102_200914/stats_report.json).
+[Full statistics](../../../outputs/phase2_s5_verified/run_20261102_200914/stats_report.md) and [JSON details](../../../outputs/phase2_s5_verified/run_20261102_200914/stats_report.json).
 
 Resume uses the saved version/configuration; completing an existing run simply rebuilds aggregates from its day checkpoints. Old seeds give different trajectories under this new distribution.
 

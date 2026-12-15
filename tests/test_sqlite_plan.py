@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 def test_committed_split_plan():
-    plan = json.loads(Path('data/split_plan.json').read_text())
+    plan = json.loads(Path('tests/fixtures/v6/split_plan.json').read_text())
     assert plan['package_version'] == '6.0.0'
     assert plan['schema'] == 'lionsim-v6'
     assert plan['image_size'] == 1000

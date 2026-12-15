@@ -42,6 +42,8 @@ def minutes_since(now, event):
 def make_features(report, logs):
     """Build one row from the report clock and logs visible at that time."""
     checkpoint = report.time
+    if 'day_id' in logs and not logs['day_id'].eq(report.day_id).all():
+        raise ValueError('Reports and logs must belong to one day')
     visible = ordered_logs(logs.loc[logs['time'] <= checkpoint])
     history = list(visible.itertuples(index=False))
     entries = [event for event in history if is_zone_entry(event.logs)]
@@ -146,7 +148,8 @@ def test_pipeline(model, source_path=TEST_PATH, *, day_ids=None):
 def predict_pipeline(model, reports, logs, checkpoint):
     """Predict from a visible report without reading its future target."""
     report = reports.loc[reports['time'] == checkpoint]
-    if len(report) != 1 or report['report_index'].iloc[0] == 8:
+    if (len(report) != 1 or reports['day_id'].nunique() != 1
+            or report['report_index'].iloc[0] not in range(1, 8)):
         raise ValueError('Choose a forecast report timestamp from the day')
     features = make_features(next(report.itertuples(index=False)), logs)
     probs = zone_probabilities(model, pd.DataFrame([features]))[0]

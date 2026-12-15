@@ -1,4 +1,11 @@
-# Historical forecasting experiments
+# Historical experiments and reference material
+
+The submission export excludes this directory. The original course brief is in `brief/`. The custom Alika task is documented in the [current report](../docs/models/MODEL_REPORT.md).
+
+- [LionSim development history](docs/lionsim/README.md) preserves the earlier specifications, calibration results, benchmark reports and notes. References to old worktrees, tags and output locations describe those runs.
+- `dataset_plan.json`, `export_columns.json`, `tools/dataset.py` and `tests/test_dataset_pipeline.py` belong to the earlier CSV export. `tools/benchmark_sqlite.py` was the v6.0 memory experiment.
+- `SimpleCNN/checkpoints/verification.pt` is a small verification run. The selected model is in the active SimpleCNN directory.
+- On the original workstation, `local/previous-runs.zip` preserves prior generated outputs, notebook snapshots and scratch files. It is local and ignored by Git.
 
 This folder preserves the earlier models, notebooks, checkpoints, and [comparison report](docs/models/MODEL_REPORT.md). Some experiments replayed LionSim to reconstruct GPS. Use the root [model report](../docs/models/MODEL_REPORT.md) for the final three submission models.
 

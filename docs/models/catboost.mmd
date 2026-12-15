@@ -1,0 +1,10 @@
+flowchart TD
+    DB["SQLite report times and public logs"] --> Visible["Select events through the issue time"]
+    Visible --> Recent["Latest weather and event<br/>Event age and activity counts"]
+    Visible --> Entries["Confirmed zone and entry history<br/>Last four zones and ages"]
+    DB --> Hour["Report hour"]
+    Hour --> Row["42 features per forecast"]
+    Recent --> Row
+    Entries --> Row
+    Row --> Trees["CatBoost<br/>350 trees of depth 5"]
+    Trees --> Output["Eight zone probabilities"]

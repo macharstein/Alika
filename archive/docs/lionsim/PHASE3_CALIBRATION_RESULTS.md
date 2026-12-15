@@ -98,7 +98,7 @@ The best single cue is detour, still **0.7313% worse** than L3; combined L4 is *
 
 Versus **5.2.0**, only walking changes FAIL→PASS and detour frequency changes WARN→PASS. No previously passing check is demoted. Versus accepted **4.5.0**, the only change is report-7 END_OF_DAY share PASS→WARN (0.61→0.57); all eight original WARNs remain WARN, and no previous PASS becomes FAIL.
 
-[Accepted-baseline comparison](../../outputs/phase3_calibrated_stats/run_20261103_221518/baseline_comparison.json) · [Previous-version comparison](../../outputs/phase3_calibrated_stats/run_20261103_221518/previous_version_comparison.json)
+[Accepted-baseline comparison](../../../outputs/phase3_calibrated_stats/run_20261103_221518/baseline_comparison.json) · [Previous-version comparison](../../../outputs/phase3_calibrated_stats/run_20261103_221518/previous_version_comparison.json)
 
 ### Complete check table
 
@@ -156,7 +156,7 @@ Versus **5.2.0**, only walking changes FAIL→PASS and detour frequency changes 
 | headline_l3_relative_improvement | **PASS** | 0.068686 | 0.03 |
 | headline_l4_relative_improvement | **WARN** | -0.019439 | 0.02 |
 
-[Statistics JSON](../../outputs/phase3_calibrated_stats/run_20261103_221518/stats_report.json) · [Human report](../../outputs/phase3_calibrated_stats/run_20261103_221518/stats_report.md)
+[Statistics JSON](../../../outputs/phase3_calibrated_stats/run_20261103_221518/stats_report.json) · [Human report](../../../outputs/phase3_calibrated_stats/run_20261103_221518/stats_report.md)
 
 ## Final matched 100-day oracle
 
@@ -180,7 +180,7 @@ Both phase-three oracle/L0 >=0.20 guardrails pass. The older 0.25–0.50 calibra
 
 **Sample-size limitation:** the oracle run’s incidental 100-day walking mean is **6.062167 h/day**, so its own statistics report flags that walking guardrail FAIL. The required 500-day mean is **5.928967**, PASS. The improvement is established for the specified 500-day population, not every smaller sample or every individual day. The three unresolved phase-three targets remain unresolved.
 
-[Oracle JSON](../../outputs/phase3_calibrated_oracle/run_20261103_221518/oracle_report.json) · [Oracle human report](../../outputs/phase3_calibrated_oracle/run_20261103_221518/oracle_report.md)
+[Oracle JSON](../../../outputs/phase3_calibrated_oracle/run_20261103_221518/oracle_report.json) · [Oracle human report](../../../outputs/phase3_calibrated_oracle/run_20261103_221518/oracle_report.md)
 
 ## Final verification and remaining work
 
